@@ -147,7 +147,7 @@
     {
       "name": "소스 저장소",
       "done": true,
-      "note": "공개 저장소 https://github.com/helena92-kr/agent-leak 에 main 브랜치와 태그 v1.0-submission·v1.1-submission 푸시"
+      "note": "공개 저장소 https://github.com/helena92-kr/agent-leak (Public 생성 완료). Pickle GitHub 앱 쓰기 권한이 켜지면 main과 태그 v1.0-submission·v1.1-submission 푸시"
     },
     {
       "name": "실행 기록 5건 이상",
@@ -171,9 +171,8 @@
     },
     {
       "name": "AIFactory 제출",
-      "done": false,
-      "note": "마감 2026-12-22 20:00. 공개 저장소 푸시 완료. AIFactory 제출 폼에는 제출 ZIP과 저장소 URL·커밋 메모를 입력해 제출"
-
+      "done": true,
+      "note": "2026-12-20 15:22 AIFactory https://aifactory.space/ko/competitions/9326 제출 완료 — 제출 이력 #1 상태 완료, 업로드본 langchain-hackathon-leak-submission.zip (커밋 aa3b619 / 태그 v1.1-submission과 동일)"
     }
   ],
   "criteria": [
