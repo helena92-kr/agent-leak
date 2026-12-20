@@ -147,11 +147,15 @@ def pan_for_scene(spec: dict, sid: str, active_rec: dict | None, t: float, scene
     keys = spec.get("pan_keys")
     if not keys:
         return 0.0
-    # 키: (문장 인덱스, 목표 pan). 그 문장 시작 시각부터 0.9초 동안 부드럽게 이동
+    # 키: (문장 인덱스, 목표 pan). 그 문장 시작 시각부터 0.9초 동안 부드럽게 이동.
+    # 장면 첫 문장에 대한 키는 장면이 시작되는 순간부터 바로 적용한다.
     cur = 0.0
     for si, target in keys:
         rec = next((r for r in scene_recs if r["si"] == si), None)
         if rec is None:
+            continue
+        if scene_recs and rec is scene_recs[0]:
+            cur = target
             continue
         k = smoothstep((t - rec["start"] + 0.10) / 0.9)
         cur = cur + (target - cur) * k if k > 0 else cur
@@ -200,14 +204,16 @@ def render_frame(t: float, bases: dict[str, Image.Image], recs: list[dict], n: d
     else:
         frame = base.copy()
         pan = 0.0
-    # 레이저 박스 (그 문장에 표적이 있을 때만)
+    # 레이저 박스 (그 문장에 표적이 있을 때만). 표적은 상자 하나(x0,y0,x1,y1) 또는 상자 여러 개의 목록
     targets = spec.get("targets", [])
     if rec["si"] < len(targets) and targets[rec["si"]] is not None:
-        x0, y0, x1, y1 = targets[rec["si"]]
-        box = (x0, y0 - pan, x1, y1 - pan)
+        tgt = targets[rec["si"]]
+        boxes = tgt if isinstance(tgt, list) else [tgt]
         # 장면 전환 직후 0.15초는 페이드 인
         a = min(1.0, max(0.0, (t - (rec["start"] - 0.06)) / 0.18))
-        ui.laser_box(frame, box, t=t, scale=1.0, alpha=a)
+        for x0, y0, x1, y1 in boxes:
+            box = (x0, y0 - pan, x1, y1 - pan)
+            ui.laser_box(frame, box, t=t, scale=1.0, alpha=a)
     # 배지
     badge_txt = ""
     for sc in n["scenes"]:
