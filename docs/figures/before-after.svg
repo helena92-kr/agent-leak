@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" font-family="Noto Sans CJK KR">
+<rect x="0.0" y="0.0" width="1280.0" height="420.0" rx="18" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<rect x="30.0" y="22.0" width="590.0" height="46.0" rx="12" fill="#8A94A3" stroke="none" stroke-width="0"/>
+<text x="52.0" y="53.0" font-family="Noto Sans CJK KR" font-size="21" fill="#FFFFFF" text-anchor="start">사용 전 — 신호를 받은 담당자가 직접 정리</text>
+<rect x="660.0" y="22.0" width="590.0" height="46.0" rx="12" fill="#1A56A0" stroke="none" stroke-width="0"/>
+<text x="682.0" y="53.0" font-family="Noto Sans CJK KR" font-size="21" fill="#FFFFFF" text-anchor="start">사용 후 — 신호 한 건이 결과물 두 개로</text>
+<rect x="30.0" y="84.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#C9D4E0" stroke-width="1.6"/>
+<circle cx="60" cy="117" r="14" fill="#B7C1CE"/>
+<text x="60.0" y="123.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="86.0" y="125.0" font-family="Noto Sans CJK KR" font-size="19" fill="#3E4A59" text-anchor="start">구간맵·정비 이력·절차서를 눈으로 확인</text>
+<rect x="660.0" y="84.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.8"/>
+<circle cx="690" cy="117" r="14" fill="#1B7F4B"/>
+<text x="690.0" y="123.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="716.0" y="125.0" font-family="Noto Sans CJK KR" font-size="19" fill="#0B2545" text-anchor="start">1순위 의심 구간(6구간)과 근거 원문이 적힌 조치 카드를 받음</text>
+<rect x="30.0" y="162.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#C9D4E0" stroke-width="1.6"/>
+<circle cx="60" cy="195" r="14" fill="#B7C1CE"/>
+<text x="60.0" y="201.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="86.0" y="203.0" font-family="Noto Sans CJK KR" font-size="19" fill="#3E4A59" text-anchor="start">같은 점검함의 반복 신호도 매번 확인</text>
+<rect x="660.0" y="162.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.8"/>
+<circle cx="690" cy="195" r="14" fill="#1B7F4B"/>
+<text x="690.0" y="201.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="716.0" y="203.0" font-family="Noto Sans CJK KR" font-size="19" fill="#0B2545" text-anchor="start">중복 대기 시간 안의 재수신은 모델 호출 없이 침묵 처리</text>
+<rect x="30.0" y="240.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#C9D4E0" stroke-width="1.6"/>
+<circle cx="60" cy="273" r="14" fill="#B7C1CE"/>
+<text x="60.0" y="279.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="86.0" y="281.0" font-family="Noto Sans CJK KR" font-size="19" fill="#3E4A59" text-anchor="start">통신 두절을 짐작으로 넘기거나 방치</text>
+<rect x="660.0" y="240.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.8"/>
+<circle cx="690" cy="273" r="14" fill="#1B7F4B"/>
+<text x="690.0" y="279.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="716.0" y="281.0" font-family="Noto Sans CJK KR" font-size="19" fill="#0B2545" text-anchor="start">추정하지 않고 unknown("확인 불가")으로 기록</text>
+<rect x="30.0" y="318.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#C9D4E0" stroke-width="1.6"/>
+<circle cx="60" cy="351" r="14" fill="#B7C1CE"/>
+<text x="60.0" y="357.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="86.0" y="359.0" font-family="Noto Sans CJK KR" font-size="19" fill="#3E4A59" text-anchor="start">점검실에 보낼 문장을 직접 작성</text>
+<rect x="660.0" y="318.0" width="590.0" height="66.0" rx="12" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.8"/>
+<circle cx="690" cy="351" r="14" fill="#1B7F4B"/>
+<text x="690.0" y="357.0" font-family="Noto Sans CJK KR" font-size="16" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="716.0" y="359.0" font-family="Noto Sans CJK KR" font-size="19" fill="#0B2545" text-anchor="start">알림 초안을 만들어 두고 발송은 담당자 승인 뒤에만</text>
+<polygon points="628,107 650,117 628,127" fill="#1A56A0"/>
+<polygon points="628,185 650,195 628,205" fill="#1A56A0"/>
+<polygon points="628,263 650,273 628,283" fill="#1A56A0"/>
+<polygon points="628,341 650,351 628,361" fill="#1A56A0"/>
+</svg>

@@ -1,0 +1,62 @@
+[
+  [
+    "e01 대표 성공 — B-07 6·7구간 누전 감지 (notify) · 판정 trace",
+    "https://smith.langchain.com/public/db56e324-e01d-4626-b78f-5fbc17f2f200/r"
+  ],
+  [
+    "e03 B-04 통신 두절 (unknown · 확인 불가) · 판정 trace",
+    "https://smith.langchain.com/public/0ff39c5b-e878-4d79-abf1-fe870e18551c/r"
+  ],
+  [
+    "e06 B-10 9·10구간 — 최근 케이블 교체 이력 반영 (notify) · 판정 trace",
+    "https://smith.langchain.com/public/e33378d2-dc91-4db9-8c73-99290d9a0648/r"
+  ],
+  [
+    "e07 B-07 16:02 재수신 — 에스컬레이션 (notify) · 판정 trace",
+    "https://smith.langchain.com/public/381e211d-aab9-477b-9372-751b82a82b0d/r"
+  ],
+  [
+    "e08 정비 기록 — 오작동 센서 교체·종결 (silent) · 판정 trace",
+    "https://smith.langchain.com/public/74f140a7-cd39-4866-bd47-dc5a9013fe0f/r"
+  ],
+  [
+    "e09 21:30 B-12 11구간 야간 신호 (notify · night_rule=immediate → 점검실) · 판정 trace",
+    "https://smith.langchain.com/public/49c161bb-1963-46ac-ba29-aa9689f770f7/r"
+  ],
+  [
+    "e10 정기 점검 결과 '이상 없음' (silent) · 판정 trace",
+    "https://smith.langchain.com/public/6d49b017-babc-4571-a769-83883df7d43c/r"
+  ],
+  [
+    "e01 승인 요청 → 승인 게이트에서 멈춤 (interrupt)",
+    "https://smith.langchain.com/public/529ed2d3-e710-4f1d-85ff-5b3fe4ea838e/r"
+  ],
+  [
+    "e01 approve → 점검실 알림 모의 발송 1건",
+    "https://smith.langchain.com/public/fc76e5b5-3b7f-4186-831e-b2d1459cea71/r"
+  ],
+  [
+    "e06 approve → 점검실 알림 모의 발송 1건",
+    "https://smith.langchain.com/public/803abd5f-147d-48cd-99b1-9707d8513a8a/r"
+  ],
+  [
+    "e07 approve → 점검실 알림 모의 발송 1건",
+    "https://smith.langchain.com/public/c66c431e-caa5-431d-8183-49fd684f2bf7/r"
+  ],
+  [
+    "e09 approve → 점검실 알림 모의 발송 1건",
+    "https://smith.langchain.com/public/a6df636f-2c9c-4efa-b03a-fd3a52698a32/r"
+  ],
+  [
+    "e01 reject → 발송 0건 · 보류 기록",
+    "https://smith.langchain.com/public/795d143d-9b54-4e43-a2c8-aa007c2f621a/r"
+  ],
+  [
+    "개인화 프로필(중복 대기 180분) 재실행 — e01 판정 trace",
+    "https://smith.langchain.com/public/452e867a-b293-42ff-8bd6-430cca7f83c1/r"
+  ],
+  [
+    "개인화 프로필(중복 대기 180분) 재실행 — e09 판정 trace",
+    "https://smith.langchain.com/public/6288e3c4-a874-474c-8dbb-f4e5439cadbd/r"
+  ]
+]

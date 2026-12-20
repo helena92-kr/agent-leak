@@ -1,0 +1,66 @@
+{
+  "note": "합성 데이터 — 가상 터널 T-01. 실제 현장 자료가 아닙니다.",
+  "records": [
+    {
+      "record_id": "m01",
+      "date": "2026-12-17",
+      "time": "17:50",
+      "type": "종결",
+      "box_id": "B-02",
+      "section_ids": ["1", "2"],
+      "status": "closed",
+      "closed_at": "2026-12-17T17:50:00+09:00",
+      "summary": "1~2구간 누전 의심 점검 완료 — 접속 단자 조임 후 정상 확인, 종결"
+    },
+    {
+      "record_id": "m02",
+      "date": "2026-12-15",
+      "time": "10:30",
+      "type": "케이블 교체",
+      "box_id": "B-10",
+      "section_ids": ["9", "10"],
+      "status": "done",
+      "summary": "9~10구간 케이블 일부 교체 — 교체 후 절연 상태 정상 확인"
+    },
+    {
+      "record_id": "m03",
+      "date": "2026-12-16",
+      "time": "15:10",
+      "type": "점검",
+      "box_id": "B-09",
+      "section_ids": ["8", "9"],
+      "status": "done",
+      "summary": "8~9구간 정기 점검 — 이상 없음"
+    },
+    {
+      "record_id": "m04",
+      "date": "2026-12-14",
+      "time": "11:20",
+      "type": "점검함 점검",
+      "box_id": "B-04",
+      "section_ids": ["3", "4"],
+      "status": "done",
+      "summary": "3~4구간 점검함 내부 청소·단자 확인 — 이상 없음"
+    },
+    {
+      "record_id": "m05",
+      "date": "2026-12-11",
+      "time": "14:05",
+      "type": "점검",
+      "box_id": "B-12",
+      "section_ids": ["11"],
+      "status": "done",
+      "summary": "11구간 정기 점검 — 이상 없음"
+    },
+    {
+      "record_id": "m06",
+      "date": "2026-12-13",
+      "time": "16:30",
+      "type": "정비",
+      "box_id": "B-05",
+      "section_ids": ["4", "5"],
+      "status": "done",
+      "summary": "4~5구간 점검함 표시등 교체"
+    }
+  ]
+}

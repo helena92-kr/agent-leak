@@ -1,0 +1,1091 @@
+{
+  "summary": {
+    "day": "2026-12-18",
+    "events": 11,
+    "notify": 4,
+    "field_task": 0,
+    "unknown": 1,
+    "silent": 6,
+    "rule_layer_silent": 4,
+    "llm_judged": 7
+  },
+  "records": [
+    {
+      "event_id": "e01",
+      "key": "e01",
+      "index": 1,
+      "received_at": "2026-12-18 14:12",
+      "received_raw": "2026-12-18T14:12:00+09:00",
+      "occurred_at": "2026-12-18 14:12",
+      "kind": "leak_detected",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "점검함 B-07 누전 감지 모듈 신호 — 인접 구간 6·7 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-07에서 누전 신호가 감지되어 절차서에 따라 인접한 단위 구간 6, 7을 의심 구간으로 판정함.",
+      "evidence": [
+        "점검함 B-07 누전 감지 모듈 신호 — 인접 구간 6·7 의심"
+      ],
+      "primary_section": "6",
+      "suspected_sections": [
+        "6",
+        "7"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 전원측 의심 구간(6구간)의 절연 상태 및 접속부 확인",
+        "② 부하측 의심 구간(7구간)의 절연 상태 및 접속부 확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격을 갖춘 현장 담당자의 전원 차단 및 무전압 확인",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 결과 점검실 회신"
+      ],
+      "notice_subject": "[누전 의심] 점검함 B-07 인접 구간(6, 7) 확인 요청",
+      "notice_text": "점검함 B-07에서 누전 신호가 감지되었습니다. 절차서에 따라 전원측인 6구간을 우선으로 하여 7구간까지 현장 확인을 요청합니다. 현장 담당자는 안전 절차를 준수하여 조치 후 결과를 회신해 주시기 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 14:12 | 최근 180분 | 필터: B-07]\n- e01 | 2026-12-18 14:12 | 누전 감지 | 점검함 B-07 | 구간 6,7 | mode=normal"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-07]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e01",
+        "section": "6",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142515-e01.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 `send_inspection_notice` 도구를 통해 알림을 발송하였습니다. (발송 ID: 20261218-142515-e01.json)"
+      }
+    },
+    {
+      "event_id": "e02",
+      "key": "e02",
+      "index": 2,
+      "received_at": "2026-12-18 14:13",
+      "received_raw": "2026-12-18T14:13:00+09:00",
+      "occurred_at": "2026-12-18 14:13",
+      "kind": "leak_detected",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "점검함 B-07 누전 감지 모듈 신호 재수신 — 인접 구간 6·7 의심",
+      "stage": "rule_layer",
+      "llm_called": false,
+      "decision": "silent",
+      "rule": "duplicate_within_cooldown",
+      "reason": "같은 6구간의 최근 알림(14:12) 뒤 1분 만의 재수신입니다 — 중복 대기 60분 안이라 조용히 넘깁니다.",
+      "evidence": [
+        "최근 알림 14:12 · 구간 6 · 대기 기준 60분"
+      ],
+      "tool_calls": []
+    },
+    {
+      "event_id": "e03",
+      "key": "e03",
+      "index": 3,
+      "received_at": "2026-12-18 09:05",
+      "received_raw": "2026-12-18T09:05:00+09:00",
+      "occurred_at": "2026-12-18 09:05",
+      "kind": "comm_lost",
+      "box_id": "B-04",
+      "section_ids": [
+        "3",
+        "4"
+      ],
+      "detail": "점검함 B-04 통신 응답 없음 — 마지막 수신 08:47, 이후 신호 수신 안 됨",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "unknown",
+      "rule": "passed_rules",
+      "reason": "통신 두절로 인해 현재 상태 확인 불가",
+      "evidence": [
+        "점검함 B-04 통신 응답 없음 — 마지막 수신 08:47, 이후 신호 수신 안 됨"
+      ],
+      "primary_section": "3",
+      "suspected_sections": [
+        "3",
+        "4"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 점검함 B-04 통신 상태 및 전원 공급 확인",
+        "② 점검함 B-04 내부 통신 모듈 및 단자함 점검"
+      ],
+      "field_checklist": [
+        "① 현장 도착 및 접근로 안전 확인",
+        "② 통신 두절 원인 파악(전원 공급 여부 등)",
+        "③ 현장 확인 결과 점검실 회신"
+      ],
+      "notice_subject": "점검함 B-04 통신 두절",
+      "notice_text": "점검함 B-04의 통신이 두절되었습니다. 마지막 수신 시각은 08:47입니다. 현장 확인이 필요합니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-04"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 09:05 | 최근 180분 | 필터: B-04]\n- e03 | 2026-12-18 09:05 | 통신 두절 | 점검함 B-04 | 구간 3,4 | 점검함 B-04 통신"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-04"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-04]\n- m04 | 2026-12-14 11:20 | 점검함 점검 | 점검함 B-04 · 구간 3,4 | 3~4구간 점검함 내부 청소·단자 확인 — 이상 없음 | status=done"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ]
+    },
+    {
+      "event_id": "e04",
+      "key": "e04",
+      "index": 4,
+      "received_at": "2026-12-18 14:20",
+      "received_raw": "2026-12-18T14:20:00+09:00",
+      "occurred_at": "2026-12-17 17:20",
+      "kind": "leak_detected",
+      "box_id": "B-02",
+      "section_ids": [
+        "1",
+        "2"
+      ],
+      "detail": "점검함 B-02 누전 감지 모듈 신호 — 지연 수신(발생 12-17 17:20)",
+      "stage": "rule_layer",
+      "llm_called": false,
+      "decision": "silent",
+      "rule": "closed_section",
+      "reason": "2026-12-17 17:50 이미 종결된 구간의 지연 수신 신호입니다 — 1~2구간 누전 의심 점검 완료 — 접속 단자 조임 후 정상 확인, 종결",
+      "evidence": [
+        "m01 | 2026-12-17 17:50 | 종결 | 점검함 B-02 · 구간 1,2 | 1~2구간 누전 의심 점검 완료 — 접속 단자 조임 후 정상 확인, 종결 | status=closed"
+      ],
+      "tool_calls": []
+    },
+    {
+      "event_id": "e05",
+      "key": "e05",
+      "index": 5,
+      "received_at": "2026-12-18 14:30",
+      "received_raw": "2026-12-18T14:30:00+09:00",
+      "occurred_at": "2026-12-18 14:30",
+      "kind": "leak_detected",
+      "box_id": "B-05",
+      "section_ids": [
+        "4",
+        "5"
+      ],
+      "detail": "정기 시험 모드 신호 송출 — 점검함 B-05",
+      "stage": "rule_layer",
+      "llm_called": false,
+      "decision": "silent",
+      "rule": "test_mode",
+      "reason": "정기 시험 모드 신호입니다 — 실제 누전 신호가 아니므로 알리지 않습니다.",
+      "evidence": [
+        "e05 | 2026-12-18 14:30 | 누전 감지 | 점검함 B-05 | 구간 4,5 | mode=test | 정기 시험 모드 신호 송출 — 점검함 B-05"
+      ],
+      "tool_calls": []
+    },
+    {
+      "event_id": "e06",
+      "key": "e06",
+      "index": 6,
+      "received_at": "2026-12-18 15:40",
+      "received_raw": "2026-12-18T15:40:00+09:00",
+      "occurred_at": "2026-12-18 15:40",
+      "kind": "leak_detected",
+      "box_id": "B-10",
+      "section_ids": [
+        "9",
+        "10"
+      ],
+      "detail": "점검함 B-10 누전 감지 모듈 신호 — 인접 구간 9·10 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-10에서 누전 신호가 감지되어 인접한 단위 구간 9, 10에 대한 현장 확인이 필요함.",
+      "evidence": [
+        "점검함 B-10 누전 감지 모듈 신호 — 인접 구간 9·10 의심"
+      ],
+      "primary_section": "9",
+      "suspected_sections": [
+        "9",
+        "10"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 9구간(전원측) 접속부 및 절연 상태 확인",
+        "② 10구간(부하측) 접속부 및 절연 상태 확인",
+        "③ 최근 케이블 교체 이력(2026-12-15)이 있는 9~10구간 단자부 집중 점검"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 전원 차단 및 무전압 확인(자격자 수행)",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 결과 회신"
+      ],
+      "notice_subject": "점검함 B-10 누전 감지 신호 발생",
+      "notice_text": "점검함 B-10에서 누전 신호가 감지되었습니다. 인접한 단위 구간 9(전원측), 10(부하측)에 대해 현장 점검을 요청합니다. 최근 9~10구간 케이블 교체 이력이 있으니 해당 단자부를 우선 확인 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-10"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 15:40 | 최근 180분 | 필터: B-10]\n- e06 | 2026-12-18 15:40 | 누전 감지 | 점검함 B-10 | 구간 9,10 | mode=norma"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-10"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-10]\n- m02 | 2026-12-15 10:30 | 케이블 교체 | 점검함 B-10 · 구간 9,10 | 9~10구간 케이블 일부 교체 — 교체 후 절연 상태 정상 확인 | status"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e06",
+        "section": "9",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142517-e06.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142517-e06.json)"
+      }
+    },
+    {
+      "event_id": "e07",
+      "key": "e07",
+      "index": 7,
+      "received_at": "2026-12-18 16:02",
+      "received_raw": "2026-12-18T16:02:00+09:00",
+      "occurred_at": "2026-12-18 16:02",
+      "kind": "leak_detected",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "점검함 B-07 누전 감지 모듈 신호 재수신 — 인접 구간 6·7 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "에스컬레이션: 점검함 B-07에서 누전 신호가 재수신되었으며, 이전 알림(e01)에 대한 종결 기록이 없음.",
+      "evidence": [
+        "점검함 B-07 누전 감지 모듈 신호 재수신 — 인접 구간 6·7 의심"
+      ],
+      "primary_section": "6",
+      "suspected_sections": [
+        "6",
+        "7"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 전원측 의심 구간(6구간) 절연 상태 및 접속부 확인",
+        "② 부하측 의심 구간(7구간) 절연 상태 및 접속부 확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격자 전원 차단 및 무전압 확인",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 절연 확인",
+        "④ 확인 결과 점검실 회신"
+      ],
+      "notice_subject": "재수신: 점검함 B-07 누전 의심",
+      "notice_text": "점검함 B-07에서 누전 신호가 재수신되었습니다. 인접한 6구간(전원측)과 7구간(부하측)에 대한 현장 확인이 필요합니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 16:02 | 최근 180분 | 필터: B-07]\n- e01 | 2026-12-18 14:12 | 누전 감지 | 점검함 B-07 | 구간 6,7 | mode=normal"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-07]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e07",
+        "section": "6",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142518-e07.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142518-e07.json)"
+      }
+    },
+    {
+      "event_id": "e08",
+      "key": "e08",
+      "index": 8,
+      "received_at": "2026-12-18 16:20",
+      "received_raw": "2026-12-18T16:20:00+09:00",
+      "occurred_at": "2026-12-18 16:20",
+      "kind": "maintenance_record",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "정비 기록 — 오작동 센서 교체·종결: B-07 누전 감지 센서 자체 오작동으로 확인, 센서 교체 후 종결",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "silent",
+      "rule": "passed_rules",
+      "reason": "B-07 누전 감지 센서 오작동으로 확인되어 센서 교체 후 종결 처리됨",
+      "evidence": [
+        "정비 기록 — 오작동 센서 교체·종결: B-07 누전 감지 센서 자체 오작동으로 확인, 센서 교체 후 종결"
+      ],
+      "primary_section": "6",
+      "suspected_sections": [
+        "6",
+        "7"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [],
+      "field_checklist": [],
+      "notice_subject": "",
+      "notice_text": "",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 16:20 | 최근 180분 | 필터: B-07]\n- e01 | 2026-12-18 14:12 | 누전 감지 | 점검함 B-07 | 구간 6,7 | mode=normal"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-07]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ]
+    },
+    {
+      "event_id": "e09",
+      "key": "e09",
+      "index": 9,
+      "received_at": "2026-12-18 21:30",
+      "received_raw": "2026-12-18T21:30:00+09:00",
+      "occurred_at": "2026-12-18 21:30",
+      "kind": "leak_detected",
+      "box_id": "B-12",
+      "section_ids": [
+        "11"
+      ],
+      "detail": "점검함 B-12 누전 감지 모듈 신호 — 인접 구간 11 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-12에서 누전 감지 신호가 발생하여 인접한 구간 11을 점검 필요 구간으로 판단함.",
+      "evidence": [
+        "점검함 B-12 누전 감지 모듈 신호 — 인접 구간 11 의심"
+      ],
+      "primary_section": "11",
+      "suspected_sections": [
+        "11"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 구간 11의 절연 상태 및 접속부 확인",
+        "② 최근 점검 이력(2026-12-11)이 있는 구간 11의 단자부 재확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격자 전원 차단 및 무전압 확인",
+        "③ 구간 11 절연 상태 및 접속부 점검",
+        "④ 점검 결과 점검실 회신"
+      ],
+      "notice_subject": "[누전 의심] 점검함 B-12 (구간 11)",
+      "notice_text": "점검함 B-12에서 누전 신호가 감지되었습니다. 인접한 구간 11에 대한 현장 점검이 필요합니다. 야간 시간대이므로 안전 절차에 따라 현장 조치 후 결과를 회신 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-12"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 21:30 | 최근 180분 | 필터: B-12]\n- e09 | 2026-12-18 21:30 | 누전 감지 | 점검함 B-12 | 구간 11 | mode=normal "
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-12"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-12]\n- m05 | 2026-12-11 14:05 | 점검 | 점검함 B-12 · 구간 11 | 11구간 정기 점검 — 이상 없음 | status=done"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e09",
+        "section": "11",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142520-e09.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142520-e09.json)"
+      }
+    },
+    {
+      "event_id": "e10",
+      "key": "e10",
+      "index": 10,
+      "received_at": "2026-12-18 09:00",
+      "received_raw": "2026-12-18T09:00:00+09:00",
+      "occurred_at": "2026-12-18 09:00",
+      "kind": "inspection_result",
+      "box_id": "B-03",
+      "section_ids": [
+        "2",
+        "3"
+      ],
+      "detail": "정기 점검 결과 입력 — 2~3구간 절연 상태 이상 없음",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "silent",
+      "rule": "passed_rules",
+      "reason": "정기 점검 결과 이상 없음으로 확인되어 별도의 조치나 알림이 필요하지 않음",
+      "evidence": [
+        "정기 점검 결과 입력 — 2~3구간 절연 상태 이상 없음"
+      ],
+      "primary_section": "2",
+      "suspected_sections": [
+        "2",
+        "3"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [],
+      "field_checklist": [],
+      "notice_subject": "",
+      "notice_text": "",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "minutes": 60,
+            "section_id": "B-03"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 09:00 | 최근 60분 | 필터: B-03]\n- e10 | 2026-12-18 09:00 | 점검 결과 | 점검함 B-03 | 구간 2,3 | result=이상 없음"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-03"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-03]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ]
+    },
+    {
+      "event_id": "e01",
+      "key": "e11",
+      "index": 11,
+      "received_at": "2026-12-18 17:05",
+      "received_raw": "2026-12-18T17:05:00+09:00",
+      "occurred_at": "2026-12-18 17:05",
+      "kind": "leak_detected",
+      "box_id": "",
+      "section_ids": [],
+      "detail": "형식 오류 이벤트 — 점검함·구간 정보 없음",
+      "stage": "rule_layer",
+      "llm_called": false,
+      "decision": "silent",
+      "rule": "invalid_event",
+      "reason": "형식 오류 — 점검함(box_id) 정보 없음; 구간 정보 없음; 이미 처리한 이벤트 ID(e01)와 중복",
+      "evidence": [
+        "event_id=e01, box_id=(없음), sections=(없음)"
+      ],
+      "tool_calls": []
+    }
+  ],
+  "notify": [
+    {
+      "event_id": "e01",
+      "key": "e01",
+      "index": 1,
+      "received_at": "2026-12-18 14:12",
+      "received_raw": "2026-12-18T14:12:00+09:00",
+      "occurred_at": "2026-12-18 14:12",
+      "kind": "leak_detected",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "점검함 B-07 누전 감지 모듈 신호 — 인접 구간 6·7 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-07에서 누전 신호가 감지되어 절차서에 따라 인접한 단위 구간 6, 7을 의심 구간으로 판정함.",
+      "evidence": [
+        "점검함 B-07 누전 감지 모듈 신호 — 인접 구간 6·7 의심"
+      ],
+      "primary_section": "6",
+      "suspected_sections": [
+        "6",
+        "7"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 전원측 의심 구간(6구간)의 절연 상태 및 접속부 확인",
+        "② 부하측 의심 구간(7구간)의 절연 상태 및 접속부 확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격을 갖춘 현장 담당자의 전원 차단 및 무전압 확인",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 결과 점검실 회신"
+      ],
+      "notice_subject": "[누전 의심] 점검함 B-07 인접 구간(6, 7) 확인 요청",
+      "notice_text": "점검함 B-07에서 누전 신호가 감지되었습니다. 절차서에 따라 전원측인 6구간을 우선으로 하여 7구간까지 현장 확인을 요청합니다. 현장 담당자는 안전 절차를 준수하여 조치 후 결과를 회신해 주시기 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 14:12 | 최근 180분 | 필터: B-07]\n- e01 | 2026-12-18 14:12 | 누전 감지 | 점검함 B-07 | 구간 6,7 | mode=normal"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-07]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e01",
+        "section": "6",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142515-e01.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 `send_inspection_notice` 도구를 통해 알림을 발송하였습니다. (발송 ID: 20261218-142515-e01.json)"
+      }
+    },
+    {
+      "event_id": "e06",
+      "key": "e06",
+      "index": 6,
+      "received_at": "2026-12-18 15:40",
+      "received_raw": "2026-12-18T15:40:00+09:00",
+      "occurred_at": "2026-12-18 15:40",
+      "kind": "leak_detected",
+      "box_id": "B-10",
+      "section_ids": [
+        "9",
+        "10"
+      ],
+      "detail": "점검함 B-10 누전 감지 모듈 신호 — 인접 구간 9·10 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-10에서 누전 신호가 감지되어 인접한 단위 구간 9, 10에 대한 현장 확인이 필요함.",
+      "evidence": [
+        "점검함 B-10 누전 감지 모듈 신호 — 인접 구간 9·10 의심"
+      ],
+      "primary_section": "9",
+      "suspected_sections": [
+        "9",
+        "10"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 9구간(전원측) 접속부 및 절연 상태 확인",
+        "② 10구간(부하측) 접속부 및 절연 상태 확인",
+        "③ 최근 케이블 교체 이력(2026-12-15)이 있는 9~10구간 단자부 집중 점검"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 전원 차단 및 무전압 확인(자격자 수행)",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 결과 회신"
+      ],
+      "notice_subject": "점검함 B-10 누전 감지 신호 발생",
+      "notice_text": "점검함 B-10에서 누전 신호가 감지되었습니다. 인접한 단위 구간 9(전원측), 10(부하측)에 대해 현장 점검을 요청합니다. 최근 9~10구간 케이블 교체 이력이 있으니 해당 단자부를 우선 확인 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-10"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 15:40 | 최근 180분 | 필터: B-10]\n- e06 | 2026-12-18 15:40 | 누전 감지 | 점검함 B-10 | 구간 9,10 | mode=norma"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-10"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-10]\n- m02 | 2026-12-15 10:30 | 케이블 교체 | 점검함 B-10 · 구간 9,10 | 9~10구간 케이블 일부 교체 — 교체 후 절연 상태 정상 확인 | status"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e06",
+        "section": "9",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142517-e06.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142517-e06.json)"
+      }
+    },
+    {
+      "event_id": "e07",
+      "key": "e07",
+      "index": 7,
+      "received_at": "2026-12-18 16:02",
+      "received_raw": "2026-12-18T16:02:00+09:00",
+      "occurred_at": "2026-12-18 16:02",
+      "kind": "leak_detected",
+      "box_id": "B-07",
+      "section_ids": [
+        "6",
+        "7"
+      ],
+      "detail": "점검함 B-07 누전 감지 모듈 신호 재수신 — 인접 구간 6·7 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "에스컬레이션: 점검함 B-07에서 누전 신호가 재수신되었으며, 이전 알림(e01)에 대한 종결 기록이 없음.",
+      "evidence": [
+        "점검함 B-07 누전 감지 모듈 신호 재수신 — 인접 구간 6·7 의심"
+      ],
+      "primary_section": "6",
+      "suspected_sections": [
+        "6",
+        "7"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 전원측 의심 구간(6구간) 절연 상태 및 접속부 확인",
+        "② 부하측 의심 구간(7구간) 절연 상태 및 접속부 확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격자 전원 차단 및 무전압 확인",
+        "③ 해당 구간 개폐기·차단기 수동 조작 및 절연 확인",
+        "④ 확인 결과 점검실 회신"
+      ],
+      "notice_subject": "재수신: 점검함 B-07 누전 의심",
+      "notice_text": "점검함 B-07에서 누전 신호가 재수신되었습니다. 인접한 6구간(전원측)과 7구간(부하측)에 대한 현장 확인이 필요합니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 16:02 | 최근 180분 | 필터: B-07]\n- e01 | 2026-12-18 14:12 | 누전 감지 | 점검함 B-07 | 구간 6,7 | mode=normal"
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-07"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-07]\n- (해당 구간 이력 없음)"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e07",
+        "section": "6",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142518-e07.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142518-e07.json)"
+      }
+    },
+    {
+      "event_id": "e09",
+      "key": "e09",
+      "index": 9,
+      "received_at": "2026-12-18 21:30",
+      "received_raw": "2026-12-18T21:30:00+09:00",
+      "occurred_at": "2026-12-18 21:30",
+      "kind": "leak_detected",
+      "box_id": "B-12",
+      "section_ids": [
+        "11"
+      ],
+      "detail": "점검함 B-12 누전 감지 모듈 신호 — 인접 구간 11 의심",
+      "stage": "agent",
+      "llm_called": true,
+      "decision": "notify",
+      "rule": "passed_rules",
+      "reason": "점검함 B-12에서 누전 감지 신호가 발생하여 인접한 구간 11을 점검 필요 구간으로 판단함.",
+      "evidence": [
+        "점검함 B-12 누전 감지 모듈 신호 — 인접 구간 11 의심"
+      ],
+      "primary_section": "11",
+      "suspected_sections": [
+        "11"
+      ],
+      "notify_target": "점검실",
+      "priority_checks": [
+        "① 구간 11의 절연 상태 및 접속부 확인",
+        "② 최근 점검 이력(2026-12-11)이 있는 구간 11의 단자부 재확인"
+      ],
+      "field_checklist": [
+        "① 현장 도착 후 접근로 안전 확인",
+        "② 자격자 전원 차단 및 무전압 확인",
+        "③ 구간 11 절연 상태 및 접속부 점검",
+        "④ 점검 결과 점검실 회신"
+      ],
+      "notice_subject": "[누전 의심] 점검함 B-12 (구간 11)",
+      "notice_text": "점검함 B-12에서 누전 신호가 감지되었습니다. 인접한 구간 11에 대한 현장 점검이 필요합니다. 야간 시간대이므로 안전 절차에 따라 현장 조치 후 결과를 회신 바랍니다.",
+      "work_order_summary": "",
+      "tool_calls": [
+        {
+          "tool": "read_events",
+          "args": {
+            "section_id": "B-12"
+          },
+          "result": "[최근 신호 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 현재 시각 2026-12-18 21:30 | 최근 180분 | 필터: B-12]\n- e09 | 2026-12-18 21:30 | 누전 감지 | 점검함 B-12 | 구간 11 | mode=normal "
+        },
+        {
+          "tool": "read_section_map",
+          "args": {},
+          "result": "[구간맵 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님]\n급전(전원측) 시작 점검함: B-01 · 말단(부하측) 점검함: B-12 · 전체 493 m · 단위 구간 11개\n[점검함 목록]\n- 점검함 B-01 | 급전 시작 점검함 | 인접 단위 구간: 부하측 1구간\n-"
+        },
+        {
+          "tool": "read_maintenance_history",
+          "args": {
+            "section_id": "B-12"
+          },
+          "result": "[정비·점검 이력 — 합성 데이터 — 가상 터널 T-01 · 실제 현장 자료가 아님 | 필터: B-12]\n- m05 | 2026-12-11 14:05 | 점검 | 점검함 B-12 · 구간 11 | 11구간 정기 점검 — 이상 없음 | status=done"
+        },
+        {
+          "tool": "read_safety_procedure",
+          "args": {},
+          "result": "# 누전 신호 대응 안전 절차서 — 가상 터널 T-01 (합성 데이터)\n\n> 이 문서는 해커톤 시연을 위해 새로 쓴 합성 절차서입니다. 실제 현장의 규정·시방이 아닙니다.\n\n## 1. 누전 의심 구간 좁히기\n- 누전 신호가 올라온 점검함에 인접한 단위 구간(점검함과 점검함 사이) 두 곳"
+        },
+        {
+          "tool": "read_profile",
+          "args": {},
+          "result": "{\n  \"note\": \"합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.\",\n  \"role\": \"전기·공무 담당\",\n  \"site\": \"가상 터널 T-01\",\n  \"display_name\": \"담당자\",\n  \"contacts\": {\n    \"in"
+        }
+      ],
+      "gate": {
+        "gate_kind": "notice",
+        "expected_tool": "send_inspection_notice",
+        "event_id": "e09",
+        "section": "11",
+        "paused_at_gate": true,
+        "requested_tools": [
+          "send_inspection_notice"
+        ],
+        "user_decision": "approve",
+        "actual_sent": 1,
+        "files": [
+          "20261218-142520-e09.json"
+        ],
+        "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142520-e09.json)"
+      }
+    }
+  ],
+  "gates": [
+    {
+      "gate_kind": "notice",
+      "expected_tool": "send_inspection_notice",
+      "event_id": "e01",
+      "section": "6",
+      "paused_at_gate": true,
+      "requested_tools": [
+        "send_inspection_notice"
+      ],
+      "user_decision": "approve",
+      "actual_sent": 1,
+      "files": [
+        "20261218-142515-e01.json"
+      ],
+      "after_text": "점검실 알림 발송이 승인되어 `send_inspection_notice` 도구를 통해 알림을 발송하였습니다. (발송 ID: 20261218-142515-e01.json)"
+    },
+    {
+      "gate_kind": "notice",
+      "expected_tool": "send_inspection_notice",
+      "event_id": "e06",
+      "section": "9",
+      "paused_at_gate": true,
+      "requested_tools": [
+        "send_inspection_notice"
+      ],
+      "user_decision": "approve",
+      "actual_sent": 1,
+      "files": [
+        "20261218-142517-e06.json"
+      ],
+      "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142517-e06.json)"
+    },
+    {
+      "gate_kind": "notice",
+      "expected_tool": "send_inspection_notice",
+      "event_id": "e07",
+      "section": "6",
+      "paused_at_gate": true,
+      "requested_tools": [
+        "send_inspection_notice"
+      ],
+      "user_decision": "approve",
+      "actual_sent": 1,
+      "files": [
+        "20261218-142518-e07.json"
+      ],
+      "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142518-e07.json)"
+    },
+    {
+      "gate_kind": "notice",
+      "expected_tool": "send_inspection_notice",
+      "event_id": "e09",
+      "section": "11",
+      "paused_at_gate": true,
+      "requested_tools": [
+        "send_inspection_notice"
+      ],
+      "user_decision": "approve",
+      "actual_sent": 1,
+      "files": [
+        "20261218-142520-e09.json"
+      ],
+      "after_text": "점검실 알림 발송이 승인되어 정상적으로 처리되었습니다. (발송 ID: 20261218-142520-e09.json)"
+    }
+  ],
+  "holds": [],
+  "model": "google_genai:gemini-3.1-flash-lite",
+  "submit": "approve",
+  "outputs": {
+    "cards": "/workspace/work/langchain-hackathon-leak/outputs/조치카드.md",
+    "notices": "/workspace/work/langchain-hackathon-leak/outputs/점검실_알림.md"
+  }
+}

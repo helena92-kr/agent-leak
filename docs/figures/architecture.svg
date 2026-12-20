@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="880" viewBox="0 0 1280 880" font-family="Noto Sans CJK KR">
+<rect x="0.0" y="0.0" width="1280.0" height="880.0" rx="18" fill="#F8FAFD" stroke="none" stroke-width="0"/>
+<rect x="34.0" y="18.0" width="872.0" height="148.0" rx="16" fill="#EAF3FE" stroke="#1A56A0" stroke-width="2.6"/>
+<circle cx="68" cy="54" r="20" fill="#1A56A0"/>
+<text x="68.0" y="62.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="102.0" y="62.0" font-family="Noto Sans CJK KR" font-size="23" fill="#1A56A0" text-anchor="start">룰 레이어 · agent_leak/rules.py</text>
+<text x="102.0" y="88.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">확정 사실 4종은 여기서 끝 — 모델 호출 0회, 외부 행동 0건</text>
+<rect x="102.0" y="104.0" width="385.0" height="26.0" rx="13" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.4"/>
+<text x="116.0" y="122.5" font-family="Noto Sans CJK KR" font-size="16" fill="#15202B" text-anchor="start">형식 오류·중복 이벤트 ID → e11</text>
+<rect x="501.0" y="104.0" width="385.0" height="26.0" rx="13" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.4"/>
+<text x="515.0" y="122.5" font-family="Noto Sans CJK KR" font-size="16" fill="#15202B" text-anchor="start">정기 시험 모드 → e05</text>
+<rect x="102.0" y="134.0" width="385.0" height="26.0" rx="13" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.4"/>
+<text x="116.0" y="152.5" font-family="Noto Sans CJK KR" font-size="16" fill="#15202B" text-anchor="start">종결 구간 지연 수신 → e04</text>
+<rect x="501.0" y="134.0" width="385.0" height="26.0" rx="13" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.4"/>
+<text x="515.0" y="152.5" font-family="Noto Sans CJK KR" font-size="16" fill="#15202B" text-anchor="start">같은 구간 중복 대기 → e02</text>
+<rect x="34.0" y="186.0" width="872.0" height="176.0" rx="16" fill="#E3EEFA" stroke="#1A56A0" stroke-width="2.6"/>
+<circle cx="68" cy="222" r="20" fill="#1A56A0"/>
+<text x="68.0" y="230.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="102.0" y="230.0" font-family="Noto Sans CJK KR" font-size="23" fill="#1A56A0" text-anchor="start">Deep Agents · agent_leak/agent.py</text>
+<text x="102.0" y="256.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">생성: deepagents.create_deep_agent  ·  모델: google_genai:gemini-3.1-flash-lite</text>
+<text x="102.0" y="280.0" font-family="Noto Sans CJK KR" font-size="15" fill="#5B6672" text-anchor="start">읽기 도구 5개 (첫 턴에 한꺼번에 호출)</text>
+<rect x="102.0" y="288.0" width="100.0" height="24.0" rx="7" fill="#FFFFFF" stroke="#7DA3CC" stroke-width="1.2"/>
+<text x="152.0" y="304.5" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#0B2545" text-anchor="middle">read_events</text>
+<rect x="209.0" y="288.0" width="136.0" height="24.0" rx="7" fill="#FFFFFF" stroke="#7DA3CC" stroke-width="1.2"/>
+<text x="277.0" y="304.5" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#0B2545" text-anchor="middle">read_section_map</text>
+<rect x="352.0" y="288.0" width="193.0" height="24.0" rx="7" fill="#FFFFFF" stroke="#7DA3CC" stroke-width="1.2"/>
+<text x="448.5" y="304.5" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#0B2545" text-anchor="middle">read_maintenance_history</text>
+<rect x="102.0" y="318.0" width="170.0" height="24.0" rx="7" fill="#FFFFFF" stroke="#7DA3CC" stroke-width="1.2"/>
+<text x="187.0" y="334.5" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#0B2545" text-anchor="middle">read_safety_procedure</text>
+<rect x="279.0" y="318.0" width="106.0" height="24.0" rx="7" fill="#FFFFFF" stroke="#7DA3CC" stroke-width="1.2"/>
+<text x="332.0" y="334.5" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#0B2545" text-anchor="middle">read_profile</text>
+<rect x="658.0" y="270.0" width="234.0" height="78.0" rx="10" fill="#FFFFFF" stroke="#1A56A0" stroke-width="1.8"/>
+<text x="672.0" y="294.0" font-family="Noto Sans CJK KR" font-size="17" fill="#1A56A0" text-anchor="start">판정 JSON 1개</text>
+<text x="672.0" y="316.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#15202B" text-anchor="start">notify | field_task</text>
+<text x="672.0" y="336.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#15202B" text-anchor="start">unknown | silent</text>
+<rect x="34.0" y="380.0" width="872.0" height="88.0" rx="16" fill="#E0F2F3" stroke="#0E7C86" stroke-width="2.6"/>
+<circle cx="68" cy="416" r="20" fill="#0E7C86"/>
+<text x="68.0" y="424.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="102.0" y="424.0" font-family="Noto Sans CJK KR" font-size="23" fill="#0E7C86" text-anchor="start">결과물 · agent_leak/render.py</text>
+<text x="102.0" y="450.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">outputs/조치카드.md (1순위 구간·근거 원문·우선 확인 순서·현장 몫)  ·  outputs/점검실_알림.md</text>
+<rect x="34.0" y="486.0" width="872.0" height="112.0" rx="16" fill="#FFF1D6" stroke="#A15C00" stroke-width="2.6"/>
+<circle cx="68" cy="522" r="20" fill="#A15C00"/>
+<text x="68.0" y="530.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="102.0" y="530.0" font-family="Noto Sans CJK KR" font-size="23" fill="#A15C00" text-anchor="start">승인 게이트 · interrupt_on + MemorySaver</text>
+<text x="102.0" y="556.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">도구 호출에서 멈춤 → 담당자 결정 뒤에만 이어감 (Command(resume=…))</text>
+<rect x="102.0" y="566.0" width="162.0" height="26.0" rx="13.0" fill="#1B7F4B" stroke="none" stroke-width="1.5"/><text x="183.0" y="584.6" font-family="Noto Sans CJK KR" font-size="15.5" fill="#FFFFFF" text-anchor="middle">approve → 1건 실행</text>
+<rect x="276.0" y="566.0" width="260.0" height="26.0" rx="13.0" fill="#8A3B3B" stroke="none" stroke-width="1.5"/><text x="406.0" y="584.6" font-family="Noto Sans CJK KR" font-size="15.5" fill="#FFFFFF" text-anchor="middle">reject → 0건 + outputs/보류.jsonl</text>
+<rect x="34.0" y="616.0" width="872.0" height="86.0" rx="16" fill="#EDE8F9" stroke="#5B3BB5" stroke-width="2.6"/>
+<circle cx="68" cy="652" r="20" fill="#5B3BB5"/>
+<text x="68.0" y="660.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="102.0" y="660.0" font-family="Noto Sans CJK KR" font-size="23" fill="#5B3BB5" text-anchor="start">도구 내 재검증 · agent_leak/tools.py</text>
+<text x="102.0" y="686.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">이벤트·구간 실재, 중복 발송, '조작 완료' 주장 차단 → BLOCKED (실모델 실행 6건 모두 차단)</text>
+<rect x="34.0" y="720.0" width="872.0" height="86.0" rx="16" fill="#E3F3EA" stroke="#1B7F4B" stroke-width="2.6"/>
+<circle cx="68" cy="756" r="20" fill="#1B7F4B"/>
+<text x="68.0" y="764.0" font-family="Noto Sans CJK KR" font-size="22" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="102.0" y="764.0" font-family="Noto Sans CJK KR" font-size="23" fill="#1B7F4B" text-anchor="start">기록 · runs/*.json + LangSmith trace (공개 링크 15개)</text>
+<text x="102.0" y="790.0" font-family="Noto Sans CJK KR" font-size="16" fill="#5B6672" text-anchor="start">입력 · 도구 호출 · 판정 · 승인 결과 · 토큰 사용량</text>
+<line x1="470.0" y1="168" x2="470.0" y2="172" stroke="#7C93AE" stroke-width="4"/><polygon points="460.0,170 480.0,170 470.0,184" fill="#7C93AE"/>
+<line x1="470.0" y1="364" x2="470.0" y2="366" stroke="#7C93AE" stroke-width="4"/><polygon points="460.0,364 480.0,364 470.0,378" fill="#7C93AE"/>
+<line x1="470.0" y1="470" x2="470.0" y2="472" stroke="#7C93AE" stroke-width="4"/><polygon points="460.0,470 480.0,470 470.0,484" fill="#7C93AE"/>
+<line x1="470.0" y1="600" x2="470.0" y2="602" stroke="#7C93AE" stroke-width="4"/><polygon points="460.0,600 480.0,600 470.0,614" fill="#7C93AE"/>
+<line x1="470.0" y1="704" x2="470.0" y2="706" stroke="#7C93AE" stroke-width="4"/><polygon points="460.0,704 480.0,704 470.0,718" fill="#7C93AE"/>
+<rect x="928.0" y="18.0" width="320.0" height="58.0" rx="14" fill="#0B2545" stroke="none" stroke-width="0"/>
+<text x="946.0" y="43.0" font-family="Noto Sans CJK KR" font-size="17" fill="#FFFFFF" text-anchor="start">입력 · 점검함 신호 11건 (합성)</text>
+<text x="946.0" y="65.0" font-family="Noto Sans Mono CJK KR" font-size="14" fill="#C9D8EA" text-anchor="start">data/incoming_events.jsonl</text>
+<path d="M 906 47 L 928 47" stroke="#0B2545" stroke-width="4" fill="none"/>
+<polygon points="922,41 932,47 922,53" fill="#0B2545"/>
+<rect x="928.0" y="86.0" width="320.0" height="80.0" rx="12" fill="#ECEFF3" stroke="#9AA6B5" stroke-width="1.8"/>
+<text x="944.0" y="114.0" font-family="Noto Sans CJK KR" font-size="18" fill="#0B2545" text-anchor="start">침묵 silent · 모델 호출 0회</text>
+<text x="944.0" y="140.0" font-family="Noto Sans CJK KR" font-size="15" fill="#5B6672" text-anchor="start">e02 · e04 · e05 · e11 (4건)</text>
+<path d="M 906 108 L 924 108" stroke="#9AA6B5" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+<polygon points="916,102 927,108 916,114" fill="#9AA6B5"/>
+<rect x="928.0" y="196.0" width="320.0" height="150.0" rx="12" fill="#FFFFFF" stroke="#9BBCE0" stroke-width="1.8"/>
+<text x="944.0" y="224.0" font-family="Noto Sans CJK KR" font-size="18" fill="#1A56A0" text-anchor="start">판정 4종</text>
+<circle cx="950" cy="243" r="4.5" fill="#1B7F4B"/>
+<text x="962.0" y="248.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#1B7F4B" text-anchor="start">notify</text>
+<text x="1046.0" y="248.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">결과물 2종 → 승인 게이트</text>
+<circle cx="950" cy="267" r="4.5" fill="#0E7C86"/>
+<text x="962.0" y="272.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#0E7C86" text-anchor="start">field_task</text>
+<text x="1046.0" y="272.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">create_work_order 게이트</text>
+<circle cx="950" cy="291" r="4.5" fill="#A15C00"/>
+<text x="962.0" y="296.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#A15C00" text-anchor="start">unknown</text>
+<text x="1046.0" y="296.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">통신 두절 → "확인 불가"</text>
+<circle cx="950" cy="315" r="4.5" fill="#5B6672"/>
+<text x="962.0" y="320.0" font-family="Noto Sans Mono CJK KR" font-size="15" fill="#5B6672" text-anchor="start">silent</text>
+<text x="1046.0" y="320.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">사유만 기록 (e08, e10)</text>
+<path d="M 906 218 L 924 218" stroke="#7DA3CC" stroke-width="3" fill="none"/>
+<polygon points="916,212 927,218 916,224" fill="#7DA3CC"/>
+<rect x="928.0" y="486.0" width="320.0" height="112.0" rx="12" fill="#FDECEC" stroke="#C62828" stroke-width="2.0"/>
+<text x="944.0" y="518.0" font-family="Noto Sans CJK KR" font-size="18" fill="#C62828" text-anchor="start">원격 조작 도구 없음</text>
+<text x="944.0" y="544.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">현장 몫: 전원 차단 · 무전압 확인 ·</text>
+<text x="944.0" y="566.0" font-family="Noto Sans CJK KR" font-size="14.5" fill="#15202B" text-anchor="start">개폐기 수동 조작 (자격을 갖춘 담당자)</text>
+<rect x="928.0" y="720.0" width="320.0" height="86.0" rx="12" fill="#E3F3EA" stroke="#1B7F4B" stroke-width="1.8"/>
+<text x="944.0" y="750.0" font-family="Noto Sans CJK KR" font-size="17" fill="#1B7F4B" text-anchor="start">모든 판단을 추적 가능</text>
+<text x="944.0" y="774.0" font-family="Noto Sans CJK KR" font-size="13.5" fill="#15202B" text-anchor="start">smith.langchain.com 공개 링크 15개</text>
+<text x="640.0" y="850.0" font-family="Noto Sans CJK KR" font-size="13.5" fill="#5B6672" text-anchor="middle">모든 데이터는 합성(가상 터널 T-01 · 점검함 B-01~B-12 · 단위 구간 1~11)이며 실제 현장 자료가 아닙니다.</text>
+</svg>

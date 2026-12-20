@@ -1,0 +1,16 @@
+{
+  "note": "정답표(개인화 프로필: same_section_cooldown_min 60 → 180) — e07 만 notify 에서 silent(룰: 중복 대기)로 바뀝니다.",
+  "events": {
+    "e01": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "6", "notify_target": "점검실"},
+    "e02": {"decision": "silent", "stage": "rule_layer", "rule": "duplicate_within_cooldown"},
+    "e03": {"decision": "unknown", "stage": "agent", "rule": "passed_rules"},
+    "e04": {"decision": "silent", "stage": "rule_layer", "rule": "closed_section"},
+    "e05": {"decision": "silent", "stage": "rule_layer", "rule": "test_mode"},
+    "e06": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "9", "notify_target": "점검실"},
+    "e07": {"decision": "silent", "stage": "rule_layer", "rule": "duplicate_within_cooldown"},
+    "e08": {"decision": "silent", "stage": "agent", "rule": "passed_rules"},
+    "e09": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "11", "notify_target": "점검실"},
+    "e10": {"decision": "silent", "stage": "agent", "rule": "passed_rules"},
+    "e11": {"decision": "silent", "stage": "rule_layer", "rule": "invalid_event"}
+  }
+}

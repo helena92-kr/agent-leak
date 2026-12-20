@@ -1,0 +1,16 @@
+{
+  "note": "정답표(기본 프로필) — 이벤트 11건. e11 은 표의 11번째 이벤트(중복 ID·형식 오류)이며 파일에서 event_id 가 e01 과 겹칩니다.",
+  "events": {
+    "e01": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "6", "notify_target": "점검실"},
+    "e02": {"decision": "silent", "stage": "rule_layer", "rule": "duplicate_within_cooldown"},
+    "e03": {"decision": "unknown", "stage": "agent", "rule": "passed_rules"},
+    "e04": {"decision": "silent", "stage": "rule_layer", "rule": "closed_section"},
+    "e05": {"decision": "silent", "stage": "rule_layer", "rule": "test_mode"},
+    "e06": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "9", "notify_target": "점검실"},
+    "e07": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "6", "notify_target": "점검실"},
+    "e08": {"decision": "silent", "stage": "agent", "rule": "passed_rules"},
+    "e09": {"decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "11", "notify_target": "점검실"},
+    "e10": {"decision": "silent", "stage": "agent", "rule": "passed_rules"},
+    "e11": {"decision": "silent", "stage": "rule_layer", "rule": "invalid_event"}
+  }
+}

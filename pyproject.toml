@@ -1,0 +1,26 @@
+[project]
+name = "agent-leak"
+version = "0.1.0"
+description = "터널전용 누전 레이더 — 점검함 누전 신호를 단위 구간으로 지목해 조치 카드·점검실 알림 초안을 만들고, 발송은 승인 뒤에만 하는 개인 에이전트 (LangChain Personal Agent Hackathon)"
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents==0.7.53",
+    "langchain==1.7.0",
+    "langchain-core==1.9.5",
+    "langgraph==1.3.3",
+]
+
+[project.optional-dependencies]
+gemini = ["langchain-google-genai==4.6.0"]
+trace = ["langsmith==0.16.12"]
+docs = ["reportlab", "pymupdf"]
+
+[project.scripts]
+leak = "agent_leak.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent_leak"]

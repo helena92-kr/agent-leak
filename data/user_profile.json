@@ -1,0 +1,32 @@
+{
+  "note": "합성 프로필 — 가상 터널 T-01 담당자의 설정값이며 특정 개인의 실제 정보가 아닙니다.",
+  "role": "전기·공무 담당",
+  "site": "가상 터널 T-01",
+  "display_name": "담당자",
+  "contacts": {
+    "inspection_office": "점검실",
+    "night_duty": "야간 당직",
+    "field_qualified": "현장 자격자"
+  },
+  "work_hours": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "preferences": {
+    "unit_section_only": true,
+    "same_section_cooldown_min": 60,
+    "night_rule": "immediate",
+    "never_remote_operate": true,
+    "unknown_over_guess": true
+  },
+  "night_rule_options": {
+    "immediate": "누전 의심 신호는 야간에도 점검실에 즉시 알림",
+    "duty_first": "야간에는 야간 당직에 먼저 알리고 점검실은 익일 아침에 알림",
+    "next_morning": "야간에는 알리지 않고 익일 아침 점검실 알림으로 예약"
+  },
+  "forbidden": [
+    "차단기·개폐기 원격 조작",
+    "현장 안전조치 대행",
+    "근거 없는 추정"
+  ]
+}

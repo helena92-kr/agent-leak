@@ -1,0 +1,34 @@
+{
+  "note": "합성 데이터 — 가상 터널 T-01. 실제 현장 자료가 아닙니다. 모든 수치와 이름은 임의로 만든 것입니다.",
+  "tunnel_id": "T-01",
+  "power_source_end": "B-01",
+  "load_end": "B-12",
+  "total_length_m": 493,
+  "boxes": [
+    {"box_id": "B-01", "role": "급전 시작 점검함", "adjacent_sections": ["1"], "power_side_section": null, "load_side_section": "1"},
+    {"box_id": "B-02", "role": "중간 점검함", "adjacent_sections": ["1", "2"], "power_side_section": "1", "load_side_section": "2"},
+    {"box_id": "B-03", "role": "중간 점검함", "adjacent_sections": ["2", "3"], "power_side_section": "2", "load_side_section": "3"},
+    {"box_id": "B-04", "role": "중간 점검함", "adjacent_sections": ["3", "4"], "power_side_section": "3", "load_side_section": "4"},
+    {"box_id": "B-05", "role": "중간 점검함", "adjacent_sections": ["4", "5"], "power_side_section": "4", "load_side_section": "5"},
+    {"box_id": "B-06", "role": "중간 점검함", "adjacent_sections": ["5", "6"], "power_side_section": "5", "load_side_section": "6"},
+    {"box_id": "B-07", "role": "중간 점검함", "adjacent_sections": ["6", "7"], "power_side_section": "6", "load_side_section": "7"},
+    {"box_id": "B-08", "role": "중간 점검함", "adjacent_sections": ["7", "8"], "power_side_section": "7", "load_side_section": "8"},
+    {"box_id": "B-09", "role": "중간 점검함", "adjacent_sections": ["8", "9"], "power_side_section": "8", "load_side_section": "9"},
+    {"box_id": "B-10", "role": "중간 점검함", "adjacent_sections": ["9", "10"], "power_side_section": "9", "load_side_section": "10"},
+    {"box_id": "B-11", "role": "중간 점검함", "adjacent_sections": ["10", "11"], "power_side_section": "10", "load_side_section": "11"},
+    {"box_id": "B-12", "role": "말단 점검함", "adjacent_sections": ["11"], "power_side_section": "11", "load_side_section": null}
+  ],
+  "sections": [
+    {"section_id": "1", "from_box": "B-01", "to_box": "B-02", "length_m": 42, "from_start_m": 0},
+    {"section_id": "2", "from_box": "B-02", "to_box": "B-03", "length_m": 38, "from_start_m": 42},
+    {"section_id": "3", "from_box": "B-03", "to_box": "B-04", "length_m": 51, "from_start_m": 80},
+    {"section_id": "4", "from_box": "B-04", "to_box": "B-05", "length_m": 47, "from_start_m": 131},
+    {"section_id": "5", "from_box": "B-05", "to_box": "B-06", "length_m": 44, "from_start_m": 178},
+    {"section_id": "6", "from_box": "B-06", "to_box": "B-07", "length_m": 39, "from_start_m": 222},
+    {"section_id": "7", "from_box": "B-07", "to_box": "B-08", "length_m": 55, "from_start_m": 261},
+    {"section_id": "8", "from_box": "B-08", "to_box": "B-09", "length_m": 41, "from_start_m": 316},
+    {"section_id": "9", "from_box": "B-09", "to_box": "B-10", "length_m": 48, "from_start_m": 357},
+    {"section_id": "10", "from_box": "B-10", "to_box": "B-11", "length_m": 36, "from_start_m": 405},
+    {"section_id": "11", "from_box": "B-11", "to_box": "B-12", "length_m": 52, "from_start_m": 441}
+  ]
+}
