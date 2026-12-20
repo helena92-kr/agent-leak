@@ -11,7 +11,7 @@
 - 결과물: `outputs/조치카드.md`, `outputs/점검실_알림.md`(적용 정책·판정 사유 표시), `runs/실행기록.md`(실모델 + LangSmith 공개 링크 15개), `runs/2026-12-18-approve-run-채점.md`
 - 설명서: `docs/설명서.pdf` (A4 10쪽, 스크린샷 7컷·SVG 도해 2종) · 데모 영상: `docs/demo.mp4` (2:41, 1.92MB, 음성·자막) · 영상 대본: `docs/영상_대본.md` · 제출 메타: `submission.json`
 - 제출 마감: 2026-12-22 20:00 (연장 반영)
-- 고정 커밋: `v1.0-submission` 보존 · 보강본 태그 `v1.1-submission` (로컬 git 저장소. GitHub 푸시는 별도 확인 뒤 진행)
+- 공개 저장소: https://github.com/helena92-kr/agent-leak · 고정 커밋: `v1.0-submission` 보존 · 보강본 태그 `v1.1-submission`
 
 ---
 

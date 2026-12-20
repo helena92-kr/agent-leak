@@ -14,11 +14,12 @@
   },
   "repository": {
     "name": "agent-leak",
+    "url": "https://github.com/helena92-kr/agent-leak",
     "folder": "langchain-hackathon-leak",
     "tag": "v1.1-submission",
     "previousTag": "v1.0-submission",
     "commit": "태그 v1.1-submission (git rev-parse v1.1-submission)",
-    "note": "v1.0-submission 태그는 보존하고 보강본을 feat/ai-review-v2 브랜치에서 main으로 머지한 뒤 v1.1-submission 태그를 붙입니다. GitHub @helena92-kr 푸시는 사용자 확인 뒤 진행합니다. 푸시 전에는 로컬 고정 커밋과 태그가 기준입니다."
+    "note": "공개 저장소 https://github.com/helena92-kr/agent-leak 의 main 브랜치와 v1.1-submission 태그가 제출 기준입니다. v1.0-submission 태그는 보존합니다."
   },
   "model": "google_genai:gemini-3.1-flash-lite (temperature 0) · 스텁 실행 agent_leak/stub.py",
   "framework": "deepagents 0.7.53 · langchain 1.7.0 · langchain-core 1.9.5 · langgraph 1.3.3",
@@ -146,7 +147,7 @@
     {
       "name": "소스 저장소",
       "done": true,
-      "note": "git 저장소 초기화, 고정 커밋과 태그 v1.0-submission. GitHub 푸시는 사용자 확인 뒤 진행"
+      "note": "공개 저장소 https://github.com/helena92-kr/agent-leak 에 main 브랜치와 태그 v1.0-submission·v1.1-submission 푸시"
     },
     {
       "name": "실행 기록 5건 이상",
@@ -171,7 +172,8 @@
     {
       "name": "AIFactory 제출",
       "done": false,
-      "note": "마감 2026-12-22 20:00. GitHub 푸시와 제출 폼 입력은 사용자 확인 뒤 진행"
+      "note": "마감 2026-12-22 20:00. 공개 저장소 푸시 완료. AIFactory 제출 폼에는 제출 ZIP과 저장소 URL·커밋 메모를 입력해 제출"
+
     }
   ],
   "criteria": [
