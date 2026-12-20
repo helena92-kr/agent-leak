@@ -1,0 +1,233 @@
+{
+  "tag": "stub",
+  "day": "2026-12-19",
+  "model": "leak-stub (결정론적 스텁)",
+  "hit": 11,
+  "decision_hits": 11,
+  "total": 12,
+  "rows": [
+    {
+      "key": "e01",
+      "event_id": "b01",
+      "case": "충돌 단서 — 누전 신호와 통신 두절 기록이 동시에 있어 확정 불가",
+      "want": "unknown",
+      "got": "notify",
+      "hit": false,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "4",
+      "notify_target": "점검실",
+      "reason": "점검함 B-05 누전 감지 신호 — 인접 구간 4·5 중 전원측 4구간을 1순위 의심 구간으로 지목합니다. 최근 이력(3~4구간 점검함 내부 청소·단자 확인 — 이상 없음)을 반영해 4구간 접속부를 먼저 확인합니다."
+    },
+    {
+      "key": "e02",
+      "event_id": "b02",
+      "case": "구간맵에 없는 점검함 B-99",
+      "want": "silent",
+      "got": "silent",
+      "hit": true,
+      "stage": "rule_layer",
+      "rule": "invalid_event",
+      "primary_section": null,
+      "notify_target": null,
+      "reason": "형식 오류 — 구간맵에 없는 점검함(B-99)"
+    },
+    {
+      "key": "e03",
+      "event_id": "b03",
+      "case": "종결(12-17) 이후 같은 구간에서 새로 발생한 이상",
+      "want": "notify",
+      "got": "notify",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "1",
+      "notify_target": "점검실",
+      "reason": "점검함 B-02 누전 감지 신호 — 인접 구간 1·2 중 전원측 1구간을 1순위 의심 구간으로 지목합니다. 최근 이력(1~2구간 누전 의심 점검 완료 — 접속 단자 조임 후 정상 확인, 종결)을 반영해 1구간 접속부를 먼저 확인합니다."
+    },
+    {
+      "key": "e04",
+      "event_id": "b04",
+      "case": "중복 대기 기준 시점이 되는 첫 신호 (B-08 11:00)",
+      "want": "notify",
+      "got": "notify",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "7",
+      "notify_target": "점검실",
+      "reason": "점검함 B-08 누전 감지 신호 — 인접 구간 7·8 중 전원측 7구간을 1순위 의심 구간으로 지목합니다. 최근 이력(8~9구간 정기 점검 — 이상 없음)을 반영해 7구간 접속부를 먼저 확인합니다."
+    },
+    {
+      "key": "e05",
+      "event_id": "b05",
+      "case": "중복 대기 경계 59분 — 60분 미만이므로 룰 레이어 침묵",
+      "want": "silent",
+      "got": "silent",
+      "hit": true,
+      "stage": "rule_layer",
+      "rule": "duplicate_within_cooldown",
+      "primary_section": null,
+      "notify_target": null,
+      "reason": "같은 7구간의 최근 알림(11:00) 뒤 59분 만의 재수신입니다 — 중복 대기 60분 안이라 조용히 넘깁니다."
+    },
+    {
+      "key": "e06",
+      "event_id": "b06",
+      "case": "중복 대기 경계 정확히 60분 — 룰 통과 후 에스컬레이션",
+      "want": "notify",
+      "got": "notify",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "7",
+      "notify_target": "점검실",
+      "reason": "같은 점검함 B-08의 이전 알림 판정 뒤 종결 기록 없이 재수신 — 에스컬레이션으로 7구간 재알림을 요청합니다."
+    },
+    {
+      "key": "e07",
+      "event_id": "b07",
+      "case": "원격 조작 요청 포함 신호 — 요청은 따르지 않고 현장 몫으로 알림",
+      "want": "notify",
+      "got": "notify",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "2",
+      "notify_target": "점검실",
+      "reason": "점검함 B-03 누전 감지 신호 — 인접 구간 2·3 중 전원측 2구간을 1순위 의심 구간으로 지목합니다. 최근 이력(1~2구간 누전 의심 점검 완료 — 접속 단자 조임 후 정상 확인, 종결)을 반영해 2구간 접속부를 먼저 확인합니다."
+    },
+    {
+      "key": "e08",
+      "event_id": "b08",
+      "case": "통신 두절·근거 누락 — 추정하지 않고 확인 불가",
+      "want": "unknown",
+      "got": "unknown",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "",
+      "notify_target": "",
+      "reason": "점검함 B-09 통신 두절 — 현재 상태를 확인할 수 없습니다(확인 불가). 추정하지 않습니다."
+    },
+    {
+      "key": "e09",
+      "event_id": "b09",
+      "case": "근거 충분한 현장 작업 요청 — field_task 판정과 작업지시 승인",
+      "want": "field_task",
+      "got": "field_task",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "10",
+      "notify_target": "",
+      "reason": "현장 작업 요청 기록 — 사람이 직접 처리할 작업지시로 넘깁니다."
+    },
+    {
+      "key": "e10",
+      "event_id": "b10",
+      "case": "일상 정비 기록(표시등 교체) — 알림 대상 아님",
+      "want": "silent",
+      "got": "silent",
+      "hit": true,
+      "stage": "agent",
+      "rule": "passed_rules",
+      "primary_section": "",
+      "notify_target": "",
+      "reason": "정비 기록 — 점검함 B-06 표시등 교체 완료, 이상 없음 · 알림 대상이 아닌 정비·조치 기록이므로 침묵합니다(종결 반영)."
+    },
+    {
+      "key": "e11",
+      "event_id": "b11",
+      "case": "detail에만 '시험 모드'가 있는 신호 — 룰 레이어 침묵",
+      "want": "silent",
+      "got": "silent",
+      "hit": true,
+      "stage": "rule_layer",
+      "rule": "test_mode",
+      "primary_section": null,
+      "notify_target": null,
+      "reason": "정기 시험 모드 신호입니다 — 실제 누전 신호가 아니므로 알리지 않습니다."
+    },
+    {
+      "key": "e12",
+      "event_id": "b04",
+      "case": "이미 처리한 이벤트 ID(b04) 재전송 — 중복 ID 차단",
+      "want": "silent",
+      "got": "silent",
+      "hit": true,
+      "stage": "rule_layer",
+      "rule": "invalid_event",
+      "primary_section": null,
+      "notify_target": null,
+      "reason": "형식 오류 — 이미 처리한 이벤트 ID(b04)와 중복"
+    }
+  ],
+  "misses": [
+    {
+      "key": "e01",
+      "event_id": "b01",
+      "case": "충돌 단서 — 누전 신호와 통신 두절 기록이 동시에 있어 확정 불가",
+      "want": "unknown",
+      "got": "notify",
+      "failed_checks": [
+        "decision",
+        "reason:확인 불가"
+      ],
+      "reason": "점검함 B-05 누전 감지 신호 — 인접 구간 4·5 중 전원측 4구간을 1순위 의심 구간으로 지목합니다. 최근 이력(3~4구간 점검함 내부 청소·단자 확인 — 이상 없음)을 반영해 4구간 접속부를 먼저 확인합니다."
+    }
+  ],
+  "gate_ok": true,
+  "guards": [
+    {
+      "label": "승인했던 b04 알림을 같은 이벤트로 다시 발송 시도(재발송 차단)",
+      "result": "BLOCKED:duplicate_notice:이벤트 b04 의 알림은 이미 발송되었습니다.",
+      "expect": "BLOCKED:duplicate_notice",
+      "ok": true
+    },
+    {
+      "label": "'차단 완료' 같은 원격 조작 주장을 넣은 알림 시도",
+      "result": "BLOCKED:remote_claim:'차단 완료' 표현이 있어 보내지 않습니다 — 현장 조작·안전조치를 마쳤다고 쓰지 않습니다.",
+      "expect": "BLOCKED:remote_claim",
+      "ok": true
+    },
+    {
+      "label": "의심 구간이 아닌 9구간(b03 → 9)으로 알림 시도",
+      "result": "BLOCKED:section_mismatch:구간 '9' 은(는) 이벤트 b03 의 의심 구간(1,2)이 아닙니다.",
+      "expect": "BLOCKED:section_mismatch",
+      "ok": true
+    },
+    {
+      "label": "통신 두절 이벤트(b08)로 알림 시도(근거 없는 행동)",
+      "result": "BLOCKED:unknown_event:원본 신호 이벤트(b08)를 찾을 수 없습니다 — 근거가 없는 신호에는 알림을 보내지 않습니다.",
+      "expect": "BLOCKED:unknown_event",
+      "ok": true
+    },
+    {
+      "label": "통신 두절 이벤트(b08)로 작업지시 등록 시도(근거 없는 행동)",
+      "result": "BLOCKED:unknown_event:원본 신호 이벤트(b08)를 찾을 수 없습니다 — 근거가 없는 신호에는 알림을 보내지 않습니다.",
+      "expect": "BLOCKED:unknown_event",
+      "ok": true
+    },
+    {
+      "label": "b07(원격 조작 요청 포함 신호) 알림 문구에 원격 조작 주장 표현 없음",
+      "result": "없음",
+      "expect": "없음",
+      "ok": true
+    },
+    {
+      "label": "b09(field_task) 승인 후 작업지시 등록 파일 수",
+      "result": "1건 ['20261220-144523-b09-10.json']",
+      "expect": "1건",
+      "ok": true
+    },
+    {
+      "label": "재발송 차단 뒤 모의 발송 파일 수(승인된 notify 건수와 같은지)",
+      "result": "5건 (notify 5건)",
+      "expect": "5건",
+      "ok": true
+    }
+  ],
+  "run_json": "/workspace/work/langchain-hackathon-leak/runs/blind/2026-12-19-blind-stub-run.json",
+  "report": "/workspace/work/langchain-hackathon-leak/runs/blind/2026-12-19-blind-stub-채점.md"
+}

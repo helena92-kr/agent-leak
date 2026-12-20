@@ -354,7 +354,7 @@ def run_day(
         out_dir / "조치카드.md",
         render.render_cards(summary, records, notify_items, profile, day, gates),
     )
-    storage.write_text(out_dir / "점검실_알림.md", render.render_notices(notify_items, day, gates))
+    storage.write_text(out_dir / "점검실_알림.md", render.render_notices(notify_items, day, gates, profile))
 
     payload = {
         "summary": summary,

@@ -188,7 +188,7 @@ def evaluate(run_path, expected_path=None, out_path=None, print_report: bool = T
 
     pct = (100 * hit / len(expected)) if expected else 0.0
     L = [
-        f"# 판단 정확도: {hit}/{len(expected)} ({pct:.0f}%)",
+        f"# 기대 판정 일치: {hit}/{len(expected)} — 사전 정의된 합성 검증 사례 {len(expected)}건",
         "",
         f"- 실행 기록: `{_rel(run_path)}`",
         f"- 정답표: `{_rel(expected_path)}`",

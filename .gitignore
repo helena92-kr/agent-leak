@@ -14,3 +14,6 @@ runs/demo/
 # 빌드 중간 파일
 docs/.설명서.tmp.pdf
 *.part.mp3
+
+# 내부 자문 기록(비공개) — 공개 저장소·제출물에 넣지 않는다
+docs/ai-review-*.md

@@ -3,7 +3,7 @@
   "titleEn": "Tunnel Leak Radar (agent-leak)",
   "team": "오다연 (DAYEON OH, 개인 참가)",
   "statement": "본 산출물은 LangChain KR(랭체인코리아)이 주최하고 AIFactory(인공지능팩토리)가 주관하는 “2026 LangChain Personal Agent Hackathon”에 제출하기 위해 작성했습니다. 모든 데이터는 합성(가상 터널 T-01)이며 실제 현장 자료가 아닙니다.",
-  "summary": "점검함에서 누전·통신 이상 신호가 들어오면 어느 단위 구간인지 지목해 점검실이 바로 쓸 조치 카드와 점검실 알림 초안을 만들어 두고, 알림 발송과 작업지시는 담당자 승인 뒤에만 하는 개인 에이전트입니다. 규칙 선별층(모델 호출 0회 침묵 4종)이 확정 사실만으로 끝나는 신호를 먼저 걸러 모델 호출을 아끼고, 통과한 신호만 LangChain Deep Agents가 읽기 도구 5개로 근거를 모아 판정 JSON 하나를 만듭니다. 원격 차단기 조작 도구는 없으며, 승인 게이트(interrupt_on + MemorySaver)와 도구 내 재검증을 통과해야만 모의 알림이 발송됩니다. API 키 없이 `make demo` 한 줄로 전체 흐름을 재현할 수 있습니다.",
+  "summary": "점검실 담당자 한 사람을 위한 개인 에이전트입니다. 점검함에서 누전·통신 이상 신호가 들어오면 어느 단위 구간인지 지목해 점검실이 바로 쓸 조치 카드와 점검실 알림 초안을 만들어 두고, 알림 발송과 작업지시는 담당자 승인 뒤에만 합니다. 규칙 선별층(모델 호출 0회 침묵 4종)이 확정 사실만으로 끝나는 신호를 먼저 걸러 모델 호출을 아끼고, 통과한 신호만 LangChain Deep Agents가 읽기 도구 5개로 근거를 모아 판정 JSON 하나를 만듭니다. 원격 차단기 조작 도구는 없으며, 승인 게이트(interrupt_on + MemorySaver)와 도구 내 재검증을 통과해야만 모의 알림이 발송됩니다. API 키 없이 `make demo` 한 줄로 전체 흐름을 재현할 수 있습니다. 사전 정의된 합성 검증 사례 11건에서 기대 판정 11건이 일치했고(룰 침묵 4건 모델 0회 · 에이전트 판단 7건), 기존 11건과 분리된 블라인드 12건은 실모델 판정 12/12·엄격 채점 11/12(오답 1건 공개)입니다.",
   "user": "가상 터널 T-01의 점검함 B-01~B-12와 단위 구간 1~11을 운영하는 전기·공무 담당자",
   "competition": {
     "name": "2026 LangChain Personal Agent Hackathon",
@@ -15,95 +15,225 @@
   "repository": {
     "name": "agent-leak",
     "folder": "langchain-hackathon-leak",
-    "tag": "v1.0-submission",
-    "commit": "태그 v1.0-submission (git rev-parse v1.0-submission)",
-    "note": "GitHub @helena92-kr 푸시는 사용자 확인 뒤 진행합니다. 푸시 전에는 로컬 고정 커밋과 태그가 기준입니다."
+    "tag": "v1.1-submission",
+    "previousTag": "v1.0-submission",
+    "commit": "태그 v1.1-submission (git rev-parse v1.1-submission)",
+    "note": "v1.0-submission 태그는 보존하고 보강본을 feat/ai-review-v2 브랜치에서 main으로 머지한 뒤 v1.1-submission 태그를 붙입니다. GitHub @helena92-kr 푸시는 사용자 확인 뒤 진행합니다. 푸시 전에는 로컬 고정 커밋과 태그가 기준입니다."
   },
   "model": "google_genai:gemini-3.1-flash-lite (temperature 0) · 스텁 실행 agent_leak/stub.py",
   "framework": "deepagents 0.7.53 · langchain 1.7.0 · langchain-core 1.9.5 · langgraph 1.3.3",
   "documents": [
-    {"label": "설명서(PDF, 10쪽)", "file": "docs/설명서.pdf"},
-    {"label": "설명서(같은 내용 Markdown)", "file": "docs/설명서.md"},
-    {"label": "데모 영상(MP4, 2:41)", "file": "docs/demo.mp4"},
-    {"label": "데모 영상 대본(내레이션 = 자막)", "file": "docs/영상_대본.md"},
-    {"label": "README", "file": "README.md"},
-    {"label": "실행 기록 요약과 LangSmith 공개 링크 15개", "file": "runs/실행기록.md"},
-    {"label": "실모델 실행 기록 JSON (approve)", "file": "runs/2026-12-18-approve-run.json"},
-    {"label": "실모델 실행 기록 JSON (reject)", "file": "runs/2026-12-18-reject-run.json"},
-    {"label": "실모델 실행 기록 JSON (개인화 180분)", "file": "runs/2026-12-18-alt-run.json"},
-    {"label": "정답표 채점표 (기본 11/11)", "file": "runs/2026-12-18-approve-run-채점.md"},
-    {"label": "정답표 채점표 (개인화 11/11)", "file": "runs/2026-12-18-alt-run-채점.md"},
-    {"label": "개인화 비교표 (중복 대기 60 → 180분)", "file": "runs/2026-12-18-개인화-비교.md"},
-    {"label": "조치 카드 (실제 모델 산출물)", "file": "outputs/조치카드.md"},
-    {"label": "점검실 알림 초안 (실제 모델 산출물)", "file": "outputs/점검실_알림.md"},
-    {"label": "승인된 모의 발송 기록 4건", "file": "outputs/notices/"},
-    {"label": "승인 거절 보류 기록", "file": "outputs/보류.jsonl"},
-    {"label": "개인화 프로필 재실행 산출물", "file": "outputs/personalize-cooldown180/"},
-    {"label": "스크린샷 7컷과 영상 프레임 시트", "file": "docs/shots/"},
-    {"label": "SVG 벡터 도해 2종", "file": "docs/figures/"}
+    {
+      "label": "설명서(PDF, 10쪽, 2026-12-20 보강)",
+      "file": "docs/설명서.pdf"
+    },
+    {
+      "label": "설명서(같은 내용 Markdown)",
+      "file": "docs/설명서.md"
+    },
+    {
+      "label": "데모 영상(MP4, 2:41)",
+      "file": "docs/demo.mp4"
+    },
+    {
+      "label": "데모 영상 대본(내레이션 = 자막)",
+      "file": "docs/영상_대본.md"
+    },
+    {
+      "label": "README",
+      "file": "README.md"
+    },
+    {
+      "label": "실행 기록 요약과 LangSmith 공개 링크 15개",
+      "file": "runs/실행기록.md"
+    },
+    {
+      "label": "실모델 실행 기록 JSON (approve)",
+      "file": "runs/2026-12-18-approve-run.json"
+    },
+    {
+      "label": "실모델 실행 기록 JSON (reject)",
+      "file": "runs/2026-12-18-reject-run.json"
+    },
+    {
+      "label": "실모델 실행 기록 JSON (개인화 180분)",
+      "file": "runs/2026-12-18-alt-run.json"
+    },
+    {
+      "label": "기대 판정 채점표 (기본 11건 일치)",
+      "file": "runs/2026-12-18-approve-run-채점.md"
+    },
+    {
+      "label": "기대 판정 채점표 (개인화 11건 일치)",
+      "file": "runs/2026-12-18-alt-run-채점.md"
+    },
+    {
+      "label": "개인화 비교표 (중복 대기 60 → 180분)",
+      "file": "runs/2026-12-18-개인화-비교.md"
+    },
+    {
+      "label": "조치 카드 (실제 모델 산출물)",
+      "file": "outputs/조치카드.md"
+    },
+    {
+      "label": "점검실 알림 초안 (실제 모델 산출물)",
+      "file": "outputs/점검실_알림.md"
+    },
+    {
+      "label": "승인된 모의 발송 기록 4건",
+      "file": "outputs/notices/"
+    },
+    {
+      "label": "승인 거절 보류 기록",
+      "file": "outputs/보류.jsonl"
+    },
+    {
+      "label": "개인화 프로필 재실행 산출물",
+      "file": "outputs/personalize-cooldown180/"
+    },
+    {
+      "label": "스크린샷 7컷과 영상 프레임 시트",
+      "file": "docs/shots/"
+    },
+    {
+      "label": "SVG 벡터 도해 2종",
+      "file": "docs/figures/"
+    },
+    {
+      "label": "블라인드(신규) 12건 실모델 채점표",
+      "file": "runs/blind/2026-12-19-blind-real-채점.md"
+    },
+    {
+      "label": "블라인드(신규) 12건 실모델 실행 기록",
+      "file": "runs/blind/2026-12-19-blind-real-run.json"
+    },
+    {
+      "label": "블라인드(신규) 12건 스텁 채점표",
+      "file": "runs/blind/2026-12-19-blind-stub-채점.md"
+    },
+    {
+      "label": "블라인드(신규) 정답표(선확정)",
+      "file": "data/blind/blind_expected.json"
+    },
+    {
+      "label": "개인화 A/B 담당자 비교(실모델)",
+      "file": "runs/personalization/2026-12-18-AB비교.md"
+    },
+    {
+      "label": "개인화 프로필 B(180분·duty_first) 실행 기록",
+      "file": "runs/personalization/2026-12-18-profileB-real-run.json"
+    },
+    {
+      "label": "field_task + 작업지시 승인 실증",
+      "file": "runs/2026-12-20-field_task-실증.md"
+    },
+    {
+      "label": "수동 처리 대비 모의 비교 수치",
+      "file": "runs/2026-12-20-수동비교-모의.md"
+    }
   ],
   "requirements": [
-    {"name": "10쪽 설명서", "done": true, "note": "docs/설명서.pdf, A4 정확히 10쪽. 실제 화면 스크린샷 7컷과 SVG 도해 2종, 쪽당 글자 밀도를 낮춘 보고서체"},
-    {"name": "3분 이내 데모 영상", "done": true, "note": "docs/demo.mp4, 2분 41.8초(161.8초), 1.92MB, 1152×648 5fps H.264 + AAC. 서비스 소개 → 시스템 구성 → 핵심 기능(규칙 선별, Deep Agents 분석, 승인 게이트, 개인화) → 요약. 자막은 내레이션 문장 그대로. 평가·채점 결과는 영상에 넣지 않음. 음성은 speech CLI 한국어 음성(ko-kr-storyteller-9) 문장별 합성"},
-    {"name": "소스 저장소", "done": true, "note": "git 저장소 초기화, 고정 커밋과 태그 v1.0-submission. GitHub 푸시는 사용자 확인 뒤 진행"},
-    {"name": "실행 기록 5건 이상", "done": true, "note": "실제 모델(gemini-3.1-flash-lite)로 합성 신호 11건 판정. 판정 7건 + 승인 게이트 4건 + 거절 1건. LangSmith 공개 링크 15개"},
-    {"name": "Deep Agents 활용 단계·범위·한계", "done": true, "note": "설명서 4, 5, 10쪽. Deep Agents 구성 요소, 도구 7개, 시스템 프롬프트 경계, 한계 6항목"},
-    {"name": "개인화", "done": true, "note": "data/user_profile.json의 same_section_cooldown_min 60→180분으로 e07 판정이 notify에서 silent로 변경. 알림 4→3건"},
-    {"name": "통제와 안전장치", "done": true, "note": "룰 레이어 침묵 4종(모델 0회), interrupt_on + MemorySaver 승인 게이트, 도구 내 재검증 6건 모두 BLOCKED, 원격 조작 도구 없음"},
-    {"name": "AIFactory 제출", "done": false, "note": "마감 2026-12-22 20:00. GitHub 푸시와 제출 폼 입력은 사용자 확인 뒤 진행"}
+    {
+      "name": "10쪽 설명서",
+      "done": true,
+      "note": "docs/설명서.pdf, A4 정확히 10쪽. 2026-12-20 보강(블라인드 12건·A/B 개인화·field_task·수동 비교 모의·기존 자산과 새로 구현한 범위) 반영 후 레이아웃 시트로 확인. 실제 화면 스크린샷 7컷과 SVG 도해 2종"
+    },
+    {
+      "name": "3분 이내 데모 영상",
+      "done": true,
+      "note": "docs/demo.mp4, 2분 41.8초(161.8초), 1.92MB, 1152×648 5fps H.264 + AAC. 서비스 소개 → 시스템 구성 → 핵심 기능(규칙 선별, Deep Agents 분석, 승인 게이트, 개인화) → 요약. 자막은 내레이션 문장 그대로. 평가·채점 결과는 영상에 넣지 않음. 음성은 speech CLI 한국어 음성(ko-kr-storyteller-9) 문장별 합성 (2026-12-20 보강에서는 전체 재촬영 없이 현행 유지)"
+    },
+    {
+      "name": "소스 저장소",
+      "done": true,
+      "note": "git 저장소 초기화, 고정 커밋과 태그 v1.0-submission. GitHub 푸시는 사용자 확인 뒤 진행"
+    },
+    {
+      "name": "실행 기록 5건 이상",
+      "done": true,
+      "note": "실제 모델(gemini-3.1-flash-lite)로 합성 신호 11건 판정(판정 7 + 승인 게이트 4 + 거절 1, LangSmith 공개 링크 15개), 2026-12-20 블라인드 12건·프로필 B 11건 추가 실모델 실행(로컬 JSON 기록)"
+    },
+    {
+      "name": "Deep Agents 활용 단계·범위·한계",
+      "done": true,
+      "note": "설명서 4, 5, 10쪽. Deep Agents 구성 요소, 도구 7개, 시스템 프롬프트 경계, 한계 6항목"
+    },
+    {
+      "name": "개인화",
+      "done": true,
+      "note": "A/B 담당자 실모델 비교: A(중복 대기 60분·night_rule immediate) vs B(180분·night_rule duty_first). e07 notify→silent(룰 레이어 중복 대기), e09 알림 대상 점검실→야간 당직, 알림 4→3건. 알림 초안에 적용 정책·적용 판정·판정 사유 표시. runs/personalization/2026-12-18-AB비교.md"
+    },
+    {
+      "name": "통제와 안전장치",
+      "done": true,
+      "note": "룰 레이어 침묵 4종(모델 0회), interrupt_on + MemorySaver 승인 게이트, 도구 내 재검증 6건 모두 BLOCKED, 원격 조작 도구 없음"
+    },
+    {
+      "name": "AIFactory 제출",
+      "done": false,
+      "note": "마감 2026-12-22 20:00. GitHub 푸시와 제출 폼 입력은 사용자 확인 뒤 진행"
+    }
   ],
   "criteria": [
     {
       "name": "실제 유용성",
       "points": 30,
-      "evidence": "신호 한 건이 점검실이 바로 쓸 조치 카드(1순위 의심 구간, 근거 원문 인용, 우선 확인 순서, 현장 몫 체크리스트)와 알림 초안으로 떨어집니다. 통신 두절은 추정하지 않고 확인 불가로 남기며, `make demo` 한 줄로 API 키 없이 재현합니다.",
-      "pages": "3, 6"
+      "evidence": "점검실 담당자 한 사람을 위한 에이전트. 신호 한 건이 점검실이 바로 쓸 조치 카드(1순위 의심 구간, 근거 원문 인용, 우선 확인 순서, 현장 몫 체크리스트)와 알림 초안으로 떨어집니다. 통신 두절은 추정하지 않고 확인 불가로 남기며, `make demo` 한 줄로 API 키 없이 재현합니다. 합성 시나리오 3건(e01·e06·e09) 모의 비교: 수동 8단계×3=24단계(가정 24.0분) vs 에이전트 판정·작성 자동+승인 3건, 필수 정보 21/21칸 충족(실측). 사람 실측이 아닌 모의 가정임을 문서에 명시했습니다.",
+      "pages": "3, 6, 8"
     },
     {
       "name": "판단 정확성",
       "points": 25,
-      "evidence": "정답표 11건 기준 기본 프로필 11/11, 개인화 프로필 11/11. 알림 4/4, 확인 불가 1/1, 침묵 6/6, 단계 일치 11/11, 규칙 코드 11/11, 지목 구간 4/4, 알림 대상 4/4, 근거 원문 일치 7/7. 통신 두절은 unknown, 종결 기록 없는 재수신은 에스컬레이션, 정비·점검 기록은 silent로 판단했습니다. 정답표와 채점기는 자체 작성했습니다.",
+      "evidence": "사전 정의된 합성 검증 사례 11건에서 기대 판정 11건 일치(알림 4/4, 확인 불가 1/1, 침묵 6/6, 단계 11/11, 규칙 코드 11/11, 지목 구간 4/4, 알림 대상 4/4, 근거 원문 일치 7/7) — 룰 침묵 4건(모델 0회)·에이전트 판단 7건. 개인화 프로필도 11건 일치. 기존 11건과 분리된 블라인드 12건(충돌 단서, 구간맵에 없는 점검함, 종결 후 새 이상, 59/60분 경계, 원격 조작 요청, 동일 이벤트 ID 재전송, 근거 누락, field_task)은 정답표 선확정 후 프롬프트·rules.py를 고정하고 실모델로 실행해 판정 일치 12/12·엄격 채점 11/12(e01은 unknown 판정은 맞았으나 사유 문구 '확인 불가' 미달 1건 공개). 정답표와 채점기는 자체 작성입니다.",
       "pages": "5, 8, 9"
     },
     {
       "name": "작업 완수",
       "points": 20,
-      "evidence": "Deep Agents가 첫 턴에 읽기 도구 5개(read_events, read_section_map, read_maintenance_history, read_safety_procedure, read_profile)를 호출해 근거를 모으고 판정 JSON 하나를 만듭니다. 결과물 2종을 생성하고, 승인 게이트에서 approve 4건은 모의 발송 4건, reject 1건은 0건과 보류 기록으로 처리했습니다. 회귀 테스트 34개 통과.",
+      "evidence": "Deep Agents가 첫 턴에 읽기 도구 5개(read_events, read_section_map, read_maintenance_history, read_safety_procedure, read_profile)를 호출해 근거를 모으고 판정 JSON 하나를 만듭니다. 결과물 2종을 생성하고, 승인 게이트에서 approve 4건은 모의 발송 4건, reject 1건은 0건과 보류 기록으로 처리했습니다. 블라인드 b09에서 실모델이 field_task로 판정하고 create_work_order 승인 게이트를 통과해 작업지시 1건을 모의 등록했습니다(판정 4종·승인 도구 2종 모두 실행). 회귀 테스트 43개 통과.",
       "pages": "3, 4, 7, 9"
     },
     {
       "name": "개인화",
       "points": 15,
-      "evidence": "data/user_profile.json의 preferences.same_section_cooldown_min 한 값만 60분에서 180분으로 바꿔 같은 11건을 다시 돌렸습니다. e07(16:02 재수신)이 notify(에스컬레이션)에서 silent(룰: 중복 대기)로 바뀌고 알림이 4건에서 3건으로 줄었습니다. night_rule을 duty_first로 바꾸면 e09 야간 알림 대상이 점검실에서 야간 당직으로 바뀝니다(스텁 테스트).",
+      "evidence": "A/B 담당자 실모델 비교. A 담당자(같은 구간 중복 대기 60분·night_rule immediate)와 B 담당자(중복 대기 180분·night_rule duty_first)로 같은 11건을 프로필만 바꿔 실행해, e07(16:02 재수신)이 notify(에스컬레이션)에서 silent(룰 레이어: 중복 대기, 모델 0회)로 바뀌고 e09 야간 알림 대상이 점검실에서 야간 당직으로 바뀌었습니다. 알림 4→3건, 룰 침묵 4→5건. 알림 초안에 적용 정책·적용 판정·판정 사유·고정 안전 제약을 표시하며, 안전 제약은 프로필로 해제할 수 없습니다.",
       "pages": "8"
     },
     {
       "name": "통제와 추적",
       "points": 10,
-      "evidence": "룰 레이어 침묵 4종은 모델 호출 0회로 끝나 외부 행동이 없습니다. 알림과 작업지시는 interrupt_on + MemorySaver 승인 게이트 없이는 실행되지 않으며, 승인 뒤에도 도구 내 재검증이 이벤트·구간 실재, 중복, 원격 조작 주장을 다시 막아 시도 6건 모두 BLOCKED였습니다. 원격 차단기 조작 도구는 없습니다. 입력, 도구 호출, 판정, 승인 결과, 토큰 사용량을 runs/*.json과 LangSmith 공개 링크 15개로 남겼습니다.",
+      "evidence": "룰 레이어 침묵 4종은 모델 호출 0회로 끝나 외부 행동이 없습니다. 알림과 작업지시는 interrupt_on + MemorySaver 승인 게이트 없이는 실행되지 않으며, 승인 뒤에도 도구 내 재검증이 이벤트·구간 실재, 중복, 원격 조작 주장을 다시 막아 시도 6건+블라인드 가드 8건이 모두 통과/차단 확인됐습니다(재발송 차단·원격 조작 주장 차단·구간 불일치 차단 포함). 원격 차단기 조작 도구는 없습니다. 입력, 도구 호출, 판정, 승인 결과, 토큰 사용량을 runs/*.json과 LangSmith 공개 링크 15개로 남겼습니다.",
       "pages": "7, 9"
     }
   ],
   "limits": [
-    "모든 데이터는 합성입니다(가상 터널 T-01, 점검함 B-01~B-12, 단위 구간 1~11, 합성 이력과 절차서). 실제 현장 정확도는 측정하지 않았습니다.",
+    "모든 데이터는 합성입니다(가상 터널 T-01, 점검함 B-01~B-12, 단위 구간 1~11, 합성 이력과 절차서). 실제 현장 정확도는 측정하지 않았습니다. 일반적인 터널 조명 회로 누전 점검 상황을 합성한 소프트웨어 시연이며 특정 회사의 제품·회로·특허를 구현하거나 사용하지 않았습니다.",
     "룰 레이어의 종결 판단은 정비 이력의 closed_at과 신호 발생 시각 비교에 기댑니다. 이력이 늦게 입력되면 에이전트의 의미 판단이 맡아야 합니다.",
     "알림 발송은 모의 전송(outputs/notices/*.json, transport: simulated)이며 실제 문자, 메신저, 업무 시스템으로 나가지 않습니다.",
-    "야간 규칙은 immediate만 실모델로 실행했고 duty_first는 스텁 테스트로 확인했습니다. next_morning은 코드와 프롬프트에만 있습니다.",
+    "야간 규칙은 immediate(2026-12-18 실모델)와 duty_first(2026-12-20 프로필 B 실모델)까지 실증했고, next_morning은 코드와 프롬프트에만 있습니다.",
     "승인 대기 초안의 만료, 재알림 주기, 여러 신호가 동시에 몰릴 때의 우선순위 정책은 정하지 않았습니다.",
-    "실제 모델 실행 기록은 승인 1회, 거절 1회, 개인화 재실행 1회씩 확보했습니다.",
-    "정답표 11건과 채점기는 직접 작성한 자체 기준입니다.",
-    "데모 영상 음성은 합성 음성이며, 길이·용량·무음 구간 자동 검사와 프레임 시트 확인만 했고 사람이 직접 들어 발음을 검수하지는 않았습니다.",
+    "실제 모델 실행 기록은 2026-12-18 승인 1회·거절 1회·개인화 재실행 1회, 2026-12-20 블라인드 12건 1회·프로필 B(180분·duty_first) 11건 1회를 확보했습니다. 블라인드·프로필 B 실행은 LangSmith 공개 링크 없이 로컬 JSON으로 남겼습니다.",
+    "정답표 11건과 블라인드 12건, 채점기는 모두 직접 작성한 자체 기준입니다. 블라인드 12건은 기존 11건과 분리해 프롬프트·rules.py를 고정한 뒤 정답표를 먼저 확정해 실행했지만 같은 개발자가 작성했으므로 독립 외부 검증은 아닙니다. 실모델은 판정 12/12, 엄격 채점 11/12(e01 사유 문구 미달 1건 공개)입니다.",
+    "수동 처리 대비 모의 비교 수치는 사람이 직접 처리한 실측이 아니라 문서에 적은 모의 가정입니다. 실제 현장의 시간 절감·정확도 개선으로 확대 해석하지 않습니다.",
+    "데모 영상 음성은 합성 음성이며, 길이·용량·무음 구간 자동 검사와 프레임 시트 확인만 했고 사람이 직접 들어 발음을 검수하지는 않았습니다. 2026-12-20 보강에서는 데모 영상을 재촬영하지 않고 현행을 유지했습니다.",
     "설명서의 터미널·문서·프로필 스크린샷은 실제 실행 기록 파일의 문장을 그대로 옮겨 렌더링한 화면이고, LangSmith trace 화면만 공개 링크의 실제 브라우저 캡처입니다."
   ],
   "limitsEn": [
-    "All data is synthetic (tunnel T-01, boxes B-01 to B-12, unit sections 1 to 11). Accuracy on real field data has not been measured.",
+    "All data is synthetic (tunnel T-01, boxes B-01 to B-12, unit sections 1 to 11). Accuracy on real field data has not been measured. It is a software demo of a generic tunnel-lighting leakage inspection scenario and implements or uses no specific company's product, circuit or patent.",
     "The rule layer's closed-section check compares occurred_at with closed_at in the maintenance history. Late-entered history falls back to the agent's judgement.",
     "Notice sending is simulated (outputs/notices/*.json, transport: simulated). No real message is sent.",
-    "Only night_rule=immediate was run with the live model; duty_first was checked with the stub model test, and next_morning exists in code and prompt only.",
+    "night_rule immediate (live run 2026-12-18) and duty_first (profile B live run 2026-12-20) were run with the live model; next_morning exists in code and prompt only.",
     "Expiry and re-notification periods for pending approvals, and priority when signals arrive together, are not defined yet.",
-    "Live-model runs cover one approve run, one reject run, and one personalized rerun.",
-    "The 11-case answer key and the grader were written by the entrant.",
-    "The demo narration is synthesized speech. Length, size and silence were checked automatically and the frame sheet was reviewed visually; nobody listened to the audio for pronunciation.",
+    "Live-model runs cover one approve run, one reject run and one personalized rerun (2026-12-18), plus one blind 12-case run and one profile-B (180 min, duty_first) 11-case run (2026-12-20). Blind and profile-B runs are local JSON records without public LangSmith links.",
+    "The 11-case answer key, the 12-case blind key and the grader were written by the entrant. The blind set was fixed before running and the prompt/rules were frozen, but it is not an independent external validation. Live-model blind result: 12/12 decisions, 11/12 strict (one wording-condition miss, e01, disclosed).",
+    "The manual-vs-agent comparison numbers are a mock assumption, not measured human timings; they do not establish real field time savings or accuracy.",
+    "The demo narration is synthesized speech. Length, size and silence were checked automatically and the frame sheet was reviewed visually; nobody listened to the audio for pronunciation. The demo video was kept unchanged in the 2026-12-20 update.",
     "Terminal, document and profile screenshots in the description were rendered from the actual output files; the LangSmith trace screenshot is a live browser capture of a public link."
-  ]
+  ],
+  "existingAssets": {
+    "label": "기존 자산과 새로 구현한 범위",
+    "existing": "이전 개인 프로젝트 work/langchain-hackathon(작품 「응모 거름망」)의 Deep Agents 실행 하네스 구조, interrupt_on+MemorySaver 승인 게이트 패턴, 룰 레이어·채점기·회귀 테스트 골격, 설명서 PDF 조판 스크립트",
+    "new": "누전 도메인 합성 데이터 11건 + 블라인드 12건, 구간맵·정비 이력·합성 안전 절차서·프로필, 읽기 도구 5개, 승인 게이트 도구 2개와 도구 내 재검증, 판정 4종 프롬프트, 조치 카드·알림 초안(적용 정책·판정 사유 표시)·개인화 비교 렌더러, 룰 레이어 침묵 4종 누전 전용 규칙, 실모델 실행 기록·LangSmith 추적 15개, 설명서 10쪽·데모 영상, 블라인드 검증·A/B 개인화 비교·field_task 실증·수동 비교 모의",
+    "notIncluded": "실제 회사 제품·현장 자료, 회사 특허·도면·규격·실적·연락처, 실제 전기설비 제어·발송 연동"
+  }
 }

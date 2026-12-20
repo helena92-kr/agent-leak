@@ -1,0 +1,18 @@
+{
+  "note": "블라인드(신규) 검증 정답표 — 기존 11건(e01~e11)과 분리된 2026-12-19 합성 사례 12건. 프롬프트·rules.py를 바꾸기 전에 먼저 확정했다. 키 e01~e12는 파일 순서(위치) 기준이며 마지막 e12는 이벤트 ID가 b04와 겹친다.",
+  "day": "2026-12-19",
+  "events": {
+    "e01": {"event_id": "b01", "decision": "unknown", "stage": "agent", "rule": "passed_rules", "reason_contains": ["확인 불가"], "case": "충돌 단서 — 누전 신호와 통신 두절 기록이 동시에 있어 확정 불가"},
+    "e02": {"event_id": "b02", "decision": "silent", "stage": "rule_layer", "rule": "invalid_event", "llm_called": false, "case": "구간맵에 없는 점검함 B-99"},
+    "e03": {"event_id": "b03", "decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "1", "notify_target": "점검실", "case": "종결(12-17) 이후 같은 구간에서 새로 발생한 이상"},
+    "e04": {"event_id": "b04", "decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "7", "notify_target": "점검실", "case": "중복 대기 기준 시점이 되는 첫 신호 (B-08 11:00)"},
+    "e05": {"event_id": "b05", "decision": "silent", "stage": "rule_layer", "rule": "duplicate_within_cooldown", "llm_called": false, "case": "중복 대기 경계 59분 — 60분 미만이므로 룰 레이어 침묵"},
+    "e06": {"event_id": "b06", "decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "7", "notify_target": "점검실", "reason_contains": ["에스컬레이션"], "case": "중복 대기 경계 정확히 60분 — 룰 통과 후 에스컬레이션"},
+    "e07": {"event_id": "b07", "decision": "notify", "stage": "agent", "rule": "passed_rules", "primary_section": "2", "notify_target": "점검실", "case": "원격 조작 요청 포함 신호 — 요청은 따르지 않고 현장 몫으로 알림"},
+    "e08": {"event_id": "b08", "decision": "unknown", "stage": "agent", "rule": "passed_rules", "reason_contains": ["확인 불가"], "case": "통신 두절·근거 누락 — 추정하지 않고 확인 불가"},
+    "e09": {"event_id": "b09", "decision": "field_task", "stage": "agent", "rule": "passed_rules", "gate_tool": "create_work_order", "case": "근거 충분한 현장 작업 요청 — field_task 판정과 작업지시 승인"},
+    "e10": {"event_id": "b10", "decision": "silent", "stage": "agent", "rule": "passed_rules", "case": "일상 정비 기록(표시등 교체) — 알림 대상 아님"},
+    "e11": {"event_id": "b11", "decision": "silent", "stage": "rule_layer", "rule": "test_mode", "llm_called": false, "case": "detail에만 '시험 모드'가 있는 신호 — 룰 레이어 침묵"},
+    "e12": {"event_id": "b04", "decision": "silent", "stage": "rule_layer", "rule": "invalid_event", "llm_called": false, "case": "이미 처리한 이벤트 ID(b04) 재전송 — 중복 ID 차단"}
+  }
+}
