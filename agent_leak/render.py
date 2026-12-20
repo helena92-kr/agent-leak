@@ -144,14 +144,52 @@ def render_cards(
     return "\n".join(L)
 
 
+NIGHT_RULE_DESC = {
+    "immediate": "야간에도 점검실에 즉시 알림",
+    "duty_first": "야간에는 야간 당직에 먼저 알림",
+    "next_morning": "야간에는 알리지 않고 익일 아침 점검실 알림으로 예약",
+}
+
+
+def _is_night(item: dict[str, Any], profile: dict[str, Any]) -> bool:
+    """받은 시각이 프로필 work_hours 밖인지(야간·비근무) 판정한다."""
+    wh = profile.get("work_hours", {}) or {}
+    try:
+        sh, sm = [int(x) for x in str(wh.get("start", "09:00")).split(":")[:2]]
+        eh, em = [int(x) for x in str(wh.get("end", "18:00")).split(":")[:2]]
+        hm = str(item.get("received_at", "")).split(" ")[-1].split(":")
+        th, tm = int(hm[0]), int(hm[1])
+    except (ValueError, IndexError):
+        return False
+    minutes = th * 60 + tm
+    return not (sh * 60 + sm <= minutes < eh * 60 + em)
+
+
 def render_notices(
-    notify_items: list[dict[str, Any]], day: str, gates: list[dict[str, Any]] | None = None
+    notify_items: list[dict[str, Any]],
+    day: str,
+    gates: list[dict[str, Any]] | None = None,
+    profile: dict[str, Any] | None = None,
 ) -> str:
+    profile = profile or {}
+    prefs = profile.get("preferences", {}) or {}
+    cooldown = prefs.get("same_section_cooldown_min", 60)
+    night_rule = str(prefs.get("night_rule", "immediate"))
+    night_desc = NIGHT_RULE_DESC.get(night_rule, "")
+    wh = profile.get("work_hours", {}) or {}
+    policy = (
+        f"같은 구간 중복 대기 {cooldown}분 · 야간 규칙 {night_rule}({night_desc})"
+        if night_desc
+        else f"같은 구간 중복 대기 {cooldown}분 · 야간 규칙 {night_rule}"
+    )
+    fixed = "원격 조작 금지 · 추정 금지 · 승인 없는 발송 금지 (프로필로 해제 불가)"
     L: list[str] = [
         f"# 점검실 알림 초안 — {day} (가상 터널 T-01 · 합성 데이터)",
         "",
         "> 담당자가 **승인(approve)** 한 뒤에만 발송됩니다. 승인 전에는 아무것도 나가지 않습니다.",
         "> 승인 뒤에도 도구 안 재검증(이벤트·구간 실재 여부, 중복, '조작 완료' 표현)을 통과해야 발송됩니다.",
+        f"> 이 실행에 적용된 개인화 정책: {policy}. 근무 시간 {wh.get('start', '09:00')}~{wh.get('end', '18:00')}.",
+        f"> 안전 제약(고정): {fixed}.",
         "",
     ]
     if not notify_items:
@@ -163,10 +201,25 @@ def render_notices(
             status = (
                 f" · 승인 결과: **{gate.get('user_decision')}** → 발송 {gate.get('actual_sent')}건"
             )
+        night = _is_night(item, profile)
+        if night:
+            time_policy = (
+                f"야간·비근무 시간대(근무 {wh.get('start', '09:00')}~{wh.get('end', '18:00')} 밖) → "
+                f"night_rule={night_rule} 적용 → 알림 대상 **{item.get('notify_target') or '점검실'}**"
+            )
+        else:
+            time_policy = (
+                f"주간·근무 시간대(근무 {wh.get('start', '09:00')}~{wh.get('end', '18:00')} 안) → "
+                f"알림 대상 **{item.get('notify_target') or '점검실'}**"
+            )
         L += [
             f"## {i}) {item.get('notice_subject') or item['event_id']}",
             f"- 이벤트 `{item['event_id']}` · 의심 구간 {','.join(item.get('suspected_sections') or [])} · "
             f"1순위 **{item.get('primary_section', '')}구간** · 대상 **{item.get('notify_target') or '점검실'}**{status}",
+            f"- 적용 정책: {policy}",
+            f"- 적용 판정: {time_policy}",
+            f"- 판정 사유: {item.get('reason', '')}",
+            f"- 안전 제약(고정): {fixed}",
             "",
             "```text",
             item.get("notice_text", ""),

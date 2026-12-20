@@ -363,8 +363,8 @@ def page1(c: canvas.Canvas) -> Page:
     p._text(PAGE_W / 2, 796, "2026 LangChain Personal Agent Hackathon 제출 설명서", SANS, 10.2, GRAY, align="center")
     p._text(PAGE_W / 2, 740, "터널전용 누전 레이더", SANS, 36, NAVY, bold=True, align="center")
     p._text(PAGE_W / 2, 718, "agent-leak", SANS, 12.5, MUTE, align="center")
-    definition = ("점검함 누전 신호를 단위 구간으로 지목해 점검실이 바로 쓸 조치 카드와 알림 초안을 만들고, "
-                  "알림 발송은 담당자 승인 뒤에만 하는 개인 에이전트입니다.")
+    definition = ("점검실 담당자 한 사람을 위한 개인 에이전트 — 새 사실이 없으면 침묵한다. "
+                  "점검함 누전 신호를 단위 구간으로 지목해 조치 카드와 알림 초안을 만들고, 발송은 담당자 승인 뒤에만 합니다.")
     p.y = 690
     p.para(definition, size=12.4, leading=19.2, color=colors.HexColor("#1F3247"), space_after=10, x=64, maxw=PAGE_W - 128, md_text=definition)
     # 가운데 정렬 문단 다시 그리지 않고, 대표 캡처
@@ -385,11 +385,11 @@ def page1(c: canvas.Canvas) -> Page:
 
 def page2(c: canvas.Canvas) -> Page:
     p = Page(c, 2, "개요",
-             "전기·공무 담당자가 점검함 누전 신호를 받으면 지금은 구간맵과 정비 이력을 확인하고 점검실에 보낼 문장을 직접 씁니다. "
+             "점검실 담당자 한 사람이 점검함 누전 신호를 받으면 지금은 구간맵과 정비 이력을 확인하고 점검실에 보낼 문장을 직접 씁니다. "
              "이 에이전트는 그 과정을 신호 한 건당 조치 카드 한 장과 알림 초안 한 건으로 바꾸고, 발송은 담당자 승인 뒤에만 실행합니다.")
     p.h3("대상 사용자와 문제")
     p.bullets([
-        "사용자는 가상 터널 T-01의 점검함 B-01~B-12와 단위 구간 1~11을 운영하는 전기·공무 담당자입니다.",
+        "사용자는 가상 터널 T-01의 점검함 B-01~B-12와 단위 구간 1~11을 운영하는 점검실 담당자 한 사람입니다.",
         "신호가 온 점검함이 몇 구간인지, 최근 정비 이력이 있는지, 무엇부터 확인할지, 누구에게 알릴지를 매번 손으로 정리합니다.",
         "통신이 끊긴 점검함은 짐작으로 넘기거나 방치하게 되고, 같은 점검함의 반복 신호도 같은 확인을 매번 되풀이합니다.",
     ])
@@ -402,8 +402,9 @@ def page2(c: canvas.Canvas) -> Page:
         ["Deep Agents 판단", "create_deep_agent와 읽기 도구 5개. 판정 4종 스키마", "4, 5"],
         ["바로 쓸 결과물", "outputs/조치카드.md, outputs/점검실_알림.md", "3, 6"],
         ["통제 (개입 안 함, 승인 후 실행)", "룰 레이어 침묵 4종, interrupt_on 승인 게이트, 도구 내 재검증, 원격 조작 도구 없음", "5, 7"],
-        ["기록", "runs/*.json, runs/실행기록.md, LangSmith 공개 링크 15개", "9"],
-        ["개인화", "프로필 값 하나로 e07 판정이 notify에서 silent로 바뀜. 알림 4건에서 3건", "8"],
+        ["기록", "runs/*.json, runs/실행기록.md, LangSmith 공개 링크 15개, runs/blind·personalization", "9"],
+        ["개인화", "A/B 담당자 실모델 비교: e07 notify→silent(룰), e09 점검실→야간 당직. 알림 4→3건", "8"],
+        ["기존 자산과 새로 구현한 범위", "기존 응모 거름망 하네스 이식 + 누전 도메인 데이터·도구·프롬프트·렌더러 새로 구현 (10쪽)", "10"],
     ]
     p.table(["요구사항", "구현 내용", "쪽"], rows, [124, TW_ - 124 - 34, 34], size=8.5, lead=11.8)
     p.callout("이 설명서의 구성: 2 개요, 3 핵심 기능, 4 시스템 구성, 5 Deep Agents 활용, 6 대표 사례, 7 통제와 안전장치, 8 개인화와 평가, 9 실행 결과, 10 재현 방법과 한계.", fill=colors.HexColor("#F1F5FA"), border=LINE, text_color=GRAY, size=8.6)
@@ -418,7 +419,7 @@ def page3(c: canvas.Canvas) -> Page:
     p.h3("판정 네 가지")
     rows = [
         ["notify (알림)", "누전 의심 구간을 지목해 점검실 알림 초안과 조치 카드를 만듭니다. 발송은 승인 뒤에만", "4건 (e01, e06, e07, e09)"],
-        ["field_task (현장 작업지시)", "현장 작업 요청이 들어오면 create_work_order 승인 게이트로 작업지시를 넘깁니다", "0건"],
+        ["field_task (현장 작업지시)", "현장 작업 요청이 들어오면 create_work_order 승인 게이트로 작업지시를 넘깁니다", "기본 0건 · 블라인드 b09 1건 실증"],
         ["unknown (확인 불가)", "통신 두절이나 데이터 부족. 추정하지 않고 확인 불가로 남깁니다", "1건 (e03)"],
         ["silent (침묵)", "중복, 종결, 시험 모드, 형식 오류(룰 4건), 정비 기록과 점검 결과(에이전트 2건)", "6건"],
     ]
@@ -465,7 +466,7 @@ def page4(c: canvas.Canvas) -> Page:
 def page5(c: canvas.Canvas) -> Page:
     p = Page(c, 5, "Deep Agents 활용",
              "Deep Agents는 규칙으로 대신할 수 없는 의미 판단만 맡습니다. 첫 턴에 읽기 도구 5개를 함께 호출해 근거를 모으고, 판정 JSON 하나로 결과를 냅니다. "
-             "두 층의 역할 분담은 아래와 같습니다.")
+             "사전 정의된 합성 검증 사례 11건에서 기대 판정 11건이 일치했습니다 — 룰 침묵 4건(모델 0회) · 에이전트 판단 7건.")
     p.h3("역할 분담")
     rows = [
         ["invalid_event. 필수 항목 누락, 중복 ID → silent (e11)", "통신 두절은 추정하지 않고 unknown (e03)"],
@@ -491,7 +492,7 @@ def page6(c: canvas.Canvas) -> Page:
     p = Page(c, 6, "대표 사례",
              "2026-12-18 14:12, 점검함 B-07에 누전 감지 신호가 들어온 e01 장면입니다. "
              "에이전트는 인접한 6구간과 7구간 가운데 전원측 6구간을 1순위로 지목하고, 근거를 원문 그대로 인용해 조치 카드와 알림 초안을 만들었습니다.")
-    p.image("shot-action-card-e01.png", 470, caption="outputs/조치카드.md의 카드 1(e01). 의심 구간, 1순위 6구간(전원측), 근거 원문, 우선 확인 순서, 현장 몫 체크리스트, 승인 게이트 결과가 한 장에 담깁니다.", space_after=4)
+    p.image("shot-action-card-e01.png", 452, caption="outputs/조치카드.md의 카드 1(e01). 의심 구간, 1순위 6구간(전원측), 근거 원문, 우선 확인 순서, 현장 몫 체크리스트, 승인 게이트 결과가 한 장에 담깁니다.", space_after=4)
     p.h3("e01 판정 요약", space_before=0)
     rows = [
         ["판정", "notify. 점검함 B-07에서 누전 신호가 감지되어 절차서에 따라 인접한 단위 구간 6, 7을 의심 구간으로 판정함"],
@@ -500,7 +501,7 @@ def page6(c: canvas.Canvas) -> Page:
         ["도구 호출", "read_events, read_section_map, read_maintenance_history, read_safety_procedure, read_profile (모델 2회)"],
     ]
     p.table(["항목", "실제 모델 판정"], rows, [88, TW_ - 88], size=8.2, lead=11.2, pad_y=2.8)
-    p.image("shot-notice-draft.png", 440, caption="outputs/점검실_알림.md의 1번 초안(e01). 담당자가 승인하면 모의 발송 1건이 기록되고, 거절하면 발송 0건과 보류 기록만 남습니다.", space_after=4)
+    p.image("shot-notice-draft.png", 404, caption="outputs/점검실_알림.md의 1번 초안(e01). 적용된 개인화 정책·판정 사유·고정 안전 제약이 함께 표시됩니다. 승인하면 모의 발송 1건, 거절하면 0건과 보류 기록만 남습니다.", space_after=4)
     p.callout("현장 몫 체크리스트(에이전트가 실행하지 않는 일): ① 현장 도착 후 접근로 안전 확인 ② 자격을 갖춘 현장 담당자의 전원 차단과 무전압 확인 ③ 해당 구간 개폐기와 차단기 수동 조작 및 결과 점검실 회신.", fill=AMBER_L, border=colors.HexColor("#D9A441"), text_color=colors.HexColor("#5B3A00"), size=8.8)
     p.footer()
     return p
@@ -514,6 +515,7 @@ def page7(c: canvas.Canvas) -> Page:
     rows = [
         ["e01, e06, e07, e09 (4건)", "send_inspection_notice", "멈춤", "approve", "모의 알림 4건. outputs/notices/*.json"],
         ["e01 거절 장면 (1건)", "send_inspection_notice", "멈춤", "reject", "0건. outputs/보류.jsonl에 사유 기록"],
+        ["b09 블라인드 (1건)", "create_work_order", "멈춤", "approve", "모의 작업지시 1건 등록. runs/blind/out-real/work_orders/"],
     ]
     p.table(["장면", "요청 도구", "게이트", "결정", "최종 행동"], rows, [98, 116, 34, 46, TW_ - 294], size=8.1, lead=10.8, pad_y=3.2)
     p.h3("도구 내 재검증 (승인을 통과해도 한 번 더 막는다)", space_before=2)
@@ -531,6 +533,7 @@ def page7(c: canvas.Canvas) -> Page:
         "LLM이 부를 수 있는 도구는 읽기 5개와 승인 게이트 2개뿐입니다. 차단기와 개폐기를 원격으로 조작하는 도구는 존재하지 않으며, 테스트가 도구 목록에 그런 이름이 없음을 검사합니다.",
         "전원 차단, 무전압 확인, 개폐기 조작은 조치 카드의 현장 몫 체크리스트로 분리되어 있습니다.",
         "발송은 모의 전송입니다. outputs/notices/*.json에만 남고 실제 외부로 나가지 않습니다.",
+        "블라인드 12건에서도 가드 8항목(재발송·원격 조작 주장·구간 불일치·근거 없는 행동·field_task 승인 등)을 모두 확인했습니다.",
     ])
     p.h3("침묵과 추정 금지", space_before=1)
     p.bullets([
@@ -550,18 +553,19 @@ def page7(c: canvas.Canvas) -> Page:
 
 def page8(c: canvas.Canvas) -> Page:
     p = Page(c, 8, "개인화와 평가",
-             "판단 기준은 프롬프트가 아니라 프로필 파일(data/user_profile.json)에 있습니다. 같은 11건에 프로필 값 하나만 바꿔 다시 돌려 판정이 달라지는지 확인했습니다.")
-    p.h3("프로필 값에 따른 판정 변화")
+             "점검실 담당자 한 사람의 기준은 프롬프트가 아니라 프로필 파일(data/user_profile.json)에 있습니다. 같은 11건을 A 담당자(60분·immediate)와 B 담당자(180분·duty_first) 프로필로 각각 실모델 실행해 판정이 달라지는지 확인했습니다.")
+    p.h3("A/B 담당자 — 같은 신호 11건, 서로 다른 개인 업무 정책")
     rows = [
-        ["preferences.same_section_cooldown_min", "60분", "180분", "e07(14:12 알림 뒤 110분 재수신)이 notify(에스컬레이션)에서 silent(룰: 중복 대기)로 바뀜. 알림 4건에서 3건, 룰 침묵 4건에서 5건"],
-        ["preferences.night_rule", "immediate", "duty_first", "e09 야간 신호의 알림 대상이 점검실에서 야간 당직으로 바뀜 (스텁 테스트로 검증)"],
+        ["same_section_cooldown_min", "60분", "180분", "e07(14:12 알림 뒤 110분 재수신) notify(에스컬레이션) → silent(룰: 중복 대기, 모델 0회). 알림 4→3건, 룰 침묵 4→5건"],
+        ["night_rule", "immediate", "duty_first", "e09(21:30 야간) 알림 대상 점검실 → 야간 당직. 실모델 프로필 B 실행에서 확인"],
+        ["실행 기록", "실모델 2026-12-18", "실모델 2026-12-20", "runs/personalization/2026-12-18-AB비교.md · 알림 초안에 적용 정책·판정 사유·고정 안전 제약 표시"],
     ]
-    p.table(["프로필 값", "기본", "바꾼 값", "달라지는 판정"], rows, [190, 52, 56, TW_ - 298], size=8.1, lead=10.8, pad_y=3.2)
-    p.image("shot-profile-compare.png", 456, caption="왼쪽 프로필 값(중복 대기 시간 60→180분)과 오른쪽 개인화 비교표. 바뀐 판정은 e07 한 건입니다.", space_after=4)
-    p.h3("정답표 채점과 회귀 테스트", space_before=0)
+    p.table(["담당자·정책", "A 담당자 (기본)", "B 담당자 (180분·duty_first)", "달라지는 판정"], rows, [128, 72, 100, TW_ - 300], size=8.1, lead=10.8, pad_y=3.2)
+    p.image("shot-profile-compare.png", 440, caption="왼쪽 프로필 값(중복 대기 60→180분)과 오른쪽 개인화 비교표. 야간 규칙 duty_first는 실모델 프로필 B 실행에서 e09 알림 대상을 야간 당직으로 바꿉니다.", space_after=4)
+    p.h3("평가: 사전 정의된 11건 · 블라인드 12건 · 회귀 테스트", space_before=0)
     # 왼쪽: 채점 화면, 오른쪽: 항목 목록
     top_y = p.y
-    img_w = 292
+    img_w = 250
     with Image.open(SHOTS / "shot-eval-11.png") as im:
         h = img_w * im.height / im.width
     p.c.drawImage(str(SHOTS / "shot-eval-11.png"), ML, top_y - h, width=img_w, height=h, preserveAspectRatio=True, mask="auto")
@@ -569,31 +573,31 @@ def page8(c: canvas.Canvas) -> Page:
     p.c.setLineWidth(0.6)
     p.c.rect(ML, top_y - h, img_w, h, stroke=1, fill=0)
     p.pic_no += 1
-    cap = f"그림 {p.pic_no}. evaluate.py 채점(기본 11/11, 개인화 11/11)과 회귀 테스트 34개 통과 화면."
-    for i, ln in enumerate(wrap_text(cap, SANS, 7.9, TW_)):
-        p._text(ML + 2, top_y - h - 12 - i * 10.8, ln, SANS, 7.9, GRAY)
+    cap = f"그림 {p.pic_no}. evaluate.py 채점(사전 정의 사례 11건에서 기본·개인화 각 11건 일치)과 회귀 테스트 43개 통과 화면."
+    cap_lines = wrap_text(cap, SANS, 7.5, img_w)
+    for i, ln in enumerate(cap_lines):
+        p._text(ML + 2, top_y - h - 12 - i * 10.2, ln, SANS, 7.5, GRAY)
     p.md.append(f"*{cap}*  (`docs/shots/shot-eval-11.png`)\n")
     # 오른쪽 항목
     rx = ML + img_w + 14
     ry = top_y
     rw = PAGE_W - MR - rx
-    p._text(rx, ry - 10, "채점 항목", SANS, 10.4, NAVY2, bold=True)
+    p._text(rx, ry - 10, "채점·검증 항목", SANS, 10.4, NAVY2, bold=True)
     items = [
-        ("판정 정확도", "기본 11/11, 개인화 11/11 (알림 4/4와 3/3, 확인 불가 1/1, 침묵 6/6과 7/7)"),
-        ("단계, 규칙 코드, 모델 호출 규칙", "11/11, 11/11, 11/11 (룰 0회, 에이전트 호출)"),
-        ("지목 구간, 알림 대상, 근거 원문", "4/4, 4/4, 7/7 (개인화는 3/3, 3/3, 6/6)"),
-        ("확인 불가 사유, 승인 게이트", "1/1, approve 4건 전부 발송"),
-        ("회귀 테스트", "34/34 통과 (API 키 없이, 실모델 기록 검증 포함)"),
+        ("사전 정의 11건", "기대 판정 11건 일치(기본·개인화). 룰 침묵 4(모델 0회) · 에이전트 판단 7. 단계·규칙·모델 호출 각 11/11, 지목 4/4, 대상 4/4, 근거 7/7"),
+        ("블라인드 12건 (신규)", "실모델 판정 12/12 · 엄격 11/12(사유 문구 1건 공개) · 스텁 11/12 · field_task b09 → 작업지시 승인 1건"),
+        ("수동 비교 (모의 가정)", "수동 24단계·가정 24.0분 vs 승인 3건 · 필수 21/21칸 충족(실측) — 모의 가정임을 명시"),
+        ("회귀 테스트", "43/43 통과 (API 키 없이, 실모델 기록 검증 포함)"),
     ]
     yy = ry - 28
     for k, v in items:
         p._text(rx, yy, k, SANS, 8.4, NAVY2, bold=True)
         yy -= 11
-        for ln in wrap_text(v, SANS, 8.1, rw):
-            p._text(rx, yy, ln, SANS, 8.1, BODY)
-            yy -= 10.6
-        yy -= 3.4
-    p.y = min(top_y - h - 30, yy) - 2
+        for ln in wrap_text(v, SANS, 8.0, rw):
+            p._text(rx, yy, ln, SANS, 8.0, BODY)
+            yy -= 10.4
+        yy -= 3.2
+    p.y = min(top_y - h - 12 - len(cap_lines) * 10.2 - 8, yy) - 2
     p.ensure(p.y, "page8 two-col")
     p.footer()
     return p
@@ -602,7 +606,8 @@ def page8(c: canvas.Canvas) -> Page:
 def page9(c: canvas.Canvas) -> Page:
     p = Page(c, 9, "실행 결과",
              "2026-12-18 14:24~14:26 KST에 실제 모델 gemini-3.1-flash-lite로 11건을 판정한 기록입니다. "
-             "모든 판정과 승인 단계는 LangSmith 프로젝트 agent-leak-radar에 공개 링크 15개로 남아 있습니다.")
+             "모든 판정과 승인 단계는 LangSmith 프로젝트 agent-leak-radar에 공개 링크 15개로 남아 있습니다. "
+             "2026-12-20에는 블라인드 12건과 개인화 프로필 B(180분·duty_first) 11건을 실모델로 추가 실행했습니다(로컬 JSON 기록).")
     p.h3("이벤트별 판정 (실제 모델 실행)")
     rows = [
         ["e01", "14:12 B-07 6·7구간 누전 감지", "notify (1순위 6구간)", "Deep Agents (2회)", "승인 → 알림 1건"],
@@ -624,7 +629,9 @@ def page9(c: canvas.Canvas) -> Page:
         "기본 실행(판정 7건, 승인 게이트 4건, 거절 1건): LLM 24회, 입력 125,475 토큰, 출력 3,015 토큰.",
         "개인화 프로필 재실행(판정 6건): LLM 12회, 입력 69,079 토큰, 출력 1,897 토큰.",
         "룰 레이어에서 침묵한 e02, e04, e05, e11은 모델을 호출하지 않아 LangSmith trace가 없습니다. 이는 설계 의도입니다.",
-    ], size=8.8, leading=13.2, gap=2.4)
+        "블라인드 12건(실모델): 판정 일치 12/12, 엄격 채점 11/12(e01 사유 문구 미달 1건 공개), 스텁 11/12. field_task(b09) → 작업지시 승인 1건.",
+        "개인화 프로필 B(180분·duty_first, 실모델): e07 silent(룰 레이어) · e09 알림 대상 야간 당직 · 알림 3건.",
+    ], size=8.5, leading=12.6, gap=2.2)
     p.stat_cards([
         ("24회", "LLM 호출 (기본 실행)", SKY, NAVY2),
         ("125,475", "입력 토큰", SKY, NAVY2),
@@ -661,9 +668,9 @@ def page10(c: canvas.Canvas) -> Page:
         "pip install -r requirements.txt",
         "",
         "make demo    # 스텁으로 전체 흐름 (승인, 거절, 도구 검증, 개인화)",
-        "make test    # 회귀 테스트 34개",
-        "make eval    # 정답표 채점 (기본 프로필, 개인화 프로필)",
-        "make pdf     # 설명서 PDF 다시 만들기",
+        "make test    # 회귀 테스트 43개",
+        "make eval    # 사전 정의 사례 11건 채점 (기본, 개인화)",
+        "make blind   # 블라인드 12건 스텁 채점 · make pdf 설명서 다시 만들기",
     ])
     p.h3("실제 모델(Gemini)로 실행", space_before=0)
     p.code([
@@ -674,16 +681,19 @@ def page10(c: canvas.Canvas) -> Page:
     ])
     p.h3("알려진 한계", space_before=2)
     p.bullets([
-        "합성 데이터 기준입니다. 가상 터널 T-01의 점검함 12개, 단위 구간 11개, 이력 6건은 시연용으로 단순화한 값이며 실제 현장 정확도는 측정하지 않았습니다.",
+        "합성 데이터 기준입니다. 가상 터널 T-01의 점검함 12개, 단위 구간 11개, 이력 6건은 시연용으로 단순화한 값이며 실제 현장 정확도는 측정하지 않았습니다. 특정 회사 제품·회로·특허를 구현하거나 사용하지 않았습니다.",
         "룰 레이어의 종결 판단은 정비 이력의 closed_at과 신호 발생 시각 비교에 기댑니다. 이력이 늦게 입력되면 에이전트가 의미로 판단해야 합니다.",
         "알림 채널은 모의 전송입니다. 실제 문자, 메신저, 업무 시스템 연동은 승인 도구 안쪽의 전송부를 바꾸면 됩니다.",
-        "야간 규칙은 immediate만 실모델로 실행했고, duty_first는 스텁 테스트로 확인했습니다. next_morning은 코드와 프롬프트에만 있습니다.",
+        "야간 규칙은 immediate(2026-12-18)와 duty_first(프로필 B, 2026-12-20)를 실모델로 실행했고, next_morning은 코드와 프롬프트에만 있습니다.",
         "승인 대기 초안의 만료와 재알림 주기, 여러 신호가 동시에 몰릴 때의 우선순위 정책은 아직 정하지 않았습니다.",
-        "실제 모델 실행 기록은 승인 1회, 거절 1회, 개인화 재실행 1회씩 확보했습니다.",
-    ], size=8.9, leading=13.4, gap=2.6)
-    p.h3("제출물", space_before=2)
-    p.para("docs/설명서.pdf(이 문서), docs/demo.mp4(데모 영상), README.md, submission.json, docs/영상_대본.md, outputs/(조치 카드, 점검실 알림, 모의 발송 4건, 보류 기록), runs/(실행 기록 JSON 3건, 채점표 3건, 개인화 비교, 실행기록.md), agent_leak/(소스), data/(합성 데이터), tests/(테스트 34개), scripts/(실행과 빌드 스크립트).", size=8.9, leading=13.4)
-    p.callout("모든 데이터는 합성이며 실제 현장 자료가 아닙니다. 실제 회사의 제품, 현장, 도면, 규격, 실적, 절차 문구는 포함하지 않았습니다.", fill=colors.HexColor("#F1F5FA"), border=LINE, text_color=GRAY, size=8.5)
+        "실제 모델 실행 기록은 2026-12-18 승인 1·거절 1·개인화 재실행 1, 2026-12-20 블라인드 12건 1회·프로필 B 11건 1회입니다. 블라인드·프로필 B 실행은 LangSmith 공개 링크 없이 로컬 JSON입니다.",
+        "정답표 11건과 블라인드 12건·채점기는 자체 작성입니다. 블라인드는 프롬프트·rules.py를 고정하고 정답표를 먼저 확정한 뒤 실행했지만 같은 개발자가 썼으므로 독립 외부 검증은 아니며, 실모델 엄격 채점 11/12(e01 사유 문구 미달)를 그대로 공개합니다. 수동 비교 수치는 사람 실측이 아닌 모의 가정입니다.",
+    ], size=8.5, leading=12.4, gap=2.2)
+    p.h3("기존 자산과 새로 구현한 범위", space_before=1)
+    p.para("기존 자산: 이전 개인 프로젝트 「응모 거름망」(work/langchain-hackathon)의 Deep Agents 실행 하네스 구조, interrupt_on+MemorySaver 승인 게이트 패턴, 룰 레이어·채점기·회귀 테스트 골격, 설명서 PDF 조판 스크립트. 새로 구현: 누전 도메인 합성 데이터 11건+블라인드 12건, 구간맵·정비 이력·합성 절차서·프로필, 읽기 도구 5개, 승인 게이트 도구 2개와 도구 내 재검증, 판정 4종 프롬프트, 조치 카드·알림 초안(적용 정책·판정 사유 표시)·개인화 비교 렌더러, 룰 침묵 4종 누전 전용 규칙, 실모델 실행 기록·LangSmith 추적, 설명서·데모 영상. 가져오지 않은 것: 실제 회사 제품·현장 자료·특허·도면·규격·실적, 실제 전기설비 제어·발송 연동.", size=8.4, leading=12.2)
+    p.h3("제출물", space_before=1)
+    p.para("docs/설명서.pdf(이 문서), docs/demo.mp4(데모 영상), README.md, submission.json, docs/영상_대본.md, outputs/(조치 카드, 점검실 알림, 모의 발송 4건, 보류 기록), runs/(실행 기록 JSON·채점표·개인화 비교·blind·personalization·수동비교 모의), agent_leak/(소스), data/(합성 데이터·블라인드), tests/(테스트 43개), scripts/(실행과 빌드 스크립트).", size=8.5, leading=12.4)
+    p.callout("모든 데이터는 합성이며 실제 현장 자료가 아닙니다. 실제 회사의 제품·현장·도면·규격·실적·특허·절차 문구는 포함하지 않았습니다.", fill=colors.HexColor("#F1F5FA"), border=LINE, text_color=GRAY, size=8.4)
     p.footer()
     return p
 

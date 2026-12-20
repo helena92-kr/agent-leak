@@ -133,15 +133,16 @@ def _guard_checks(out_dir: Path, records_by_key: dict) -> list[dict]:
                 "ok": len(wo_files) == 1 and any("b09" in n for n in wo_files),
             }
         )
-        # 알림 발송 파일 수(승인된 notify 4건 + b04 재전송 시도는 차단되어 늘지 않음)
+        # 알림 발송 파일 수(승인된 notify 건수와 같아야 함 — b04 재전송 시도는 차단되어 늘지 않음)
         notice_dir = out_dir / "notices"
         notice_files = sorted(p.name for p in notice_dir.glob("*.json")) if notice_dir.exists() else []
+        want_notices = sum(1 for r in records_by_key.values() if r.get("decision") == "notify")
         results.append(
             {
-                "label": "재발송 차단 뒤 모의 발송 파일 수(승인된 notify 건수만)",
-                "result": f"{len(notice_files)}건",
-                "expect": "4건",
-                "ok": len(notice_files) == 4,
+                "label": "재발송 차단 뒤 모의 발송 파일 수(승인된 notify 건수와 같은지)",
+                "result": f"{len(notice_files)}건 (notify {want_notices}건)",
+                "expect": f"{want_notices}건",
+                "ok": len(notice_files) == want_notices,
             }
         )
         _ = (config, storage)  # 참조 유지
@@ -153,7 +154,13 @@ def _guard_checks(out_dir: Path, records_by_key: dict) -> list[dict]:
     return results
 
 
-def run(tag: str, out_dir: Path | None = None, run_dir: Path | None = None, submit: str = "approve") -> dict:
+def run(
+    tag: str,
+    out_dir: Path | None = None,
+    run_dir: Path | None = None,
+    submit: str = "approve",
+    reuse_run: Path | None = None,
+) -> dict:
     os.environ["LEAK_EVENTS"] = str(EVENTS_PATH)
     from agent_leak import agent, storage
 
@@ -161,14 +168,17 @@ def run(tag: str, out_dir: Path | None = None, run_dir: Path | None = None, subm
     day = expected_doc["day"]
     run_dir = Path(run_dir or (ROOT / "runs" / "blind"))
     out_dir = Path(out_dir or (ROOT / "runs" / "blind" / f"out-{tag}"))
-    payload = agent.run_day(
-        day,
-        date.fromisoformat(day),
-        submit=submit,
-        out_dir=out_dir,
-        run_dir=run_dir,
-        tag=f"blind-{tag}",
-    )
+    if reuse_run is not None:
+        payload = json.loads(Path(reuse_run).read_text(encoding="utf-8"))
+    else:
+        payload = agent.run_day(
+            day,
+            date.fromisoformat(day),
+            submit=submit,
+            out_dir=out_dir,
+            run_dir=run_dir,
+            tag=f"blind-{tag}",
+        )
     records = payload.get("records", [])
     by_key = {f"e{i:02d}": rec for i, rec in enumerate(records, 1)}
     expected = expected_doc["events"]
@@ -179,11 +189,13 @@ def run(tag: str, out_dir: Path | None = None, run_dir: Path | None = None, subm
 
     rows = []
     hit = 0
+    decision_hits = 0
     miss_details = []
     for key, want in expected.items():
         rec = by_key.get(key, {})
         got = rec.get("decision")
         ok = got == want["decision"]
+        decision_hits += int(ok)
         checks = {"decision": ok}
         if "stage" in want:
             checks["stage"] = want["stage"] == rec.get("stage")
@@ -272,7 +284,9 @@ def run(tag: str, out_dir: Path | None = None, run_dir: Path | None = None, subm
     model_label = payload.get("model", "")
     pct = 100.0 * hit / len(expected)
     L = [
-        f"# 블라인드(신규) 검증 — {hit}/{len(expected)} ({pct:.0f}%)",
+        f"# 블라인드(신규) 검증 — 엄격 채점 {hit}/{len(expected)} ({pct:.0f}%) · 판정(decision) 일치 {decision_hits}/{len(expected)}",
+        "",
+        f"> 채점 방식: `decision` 일치가 기본이고, 정답표에 적어 둔 부가 조건(단계·규칙·모델 호출·지목 구간·알림 대상·사유 문구·근거 원문)을 모두 만족해야 O로 센다. 판정만 본 점수는 {decision_hits}/{len(expected)}이다.",
         "",
         f"- 실행 기록: `{_rel(run_dir / f'{day}-blind-{tag}-run.json')}`",
         f"- 정답표(먼저 확정): `{_rel(EXPECTED_PATH)}` · 이벤트: `{_rel(EVENTS_PATH)}`",
@@ -333,6 +347,7 @@ def run(tag: str, out_dir: Path | None = None, run_dir: Path | None = None, subm
         "day": day,
         "model": model_label,
         "hit": hit,
+        "decision_hits": decision_hits,
         "total": len(expected),
         "rows": [
             {k: r[k] for k in ("key", "event_id", "case", "want", "got", "hit", "stage", "rule", "primary_section", "notify_target", "reason")}
@@ -363,9 +378,19 @@ def main(argv=None) -> int:
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--run-dir", default=None)
     ap.add_argument("--submit", default="approve", choices=["approve", "reject", "none"])
+    ap.add_argument("--reuse-run", default=None, help="이미 저장된 실행 기록 JSON으로 보고서만 다시 채점(모델 재호출 없음)")
     args = ap.parse_args(argv)
-    res = run(args.tag, Path(args.out_dir) if args.out_dir else None, Path(args.run_dir) if args.run_dir else None, args.submit)
-    print(f"블라인드 {res['hit']}/{res['total']} · 모델 {res['model']} · 게이트 {'O' if res['gate_ok'] else 'X'}")
+    res = run(
+        args.tag,
+        Path(args.out_dir) if args.out_dir else None,
+        Path(args.run_dir) if args.run_dir else None,
+        args.submit,
+        Path(args.reuse_run) if args.reuse_run else None,
+    )
+    print(
+        f"블라인드 엄격 {res['hit']}/{res['total']} · 판정 일치 {res.get('decision_hits')}/{res['total']} · "
+        f"모델 {res['model']} · 게이트 {'O' if res['gate_ok'] else 'X'}"
+    )
     for r in res["rows"]:
         print(f"  {r['key']} {r['event_id']:>3} want={r['want']:<10} got={r['got']:<10} {'O' if r['hit'] else 'X'}  {r['case']}")
     for m in res["misses"]:

@@ -191,7 +191,7 @@ def shot_action_card(path: Path) -> None:
 
 
 def shot_notice_draft(path: Path) -> None:
-    W, H = 1500, 530
+    W, H = 1500, 620
     im = Image.new("RGB", (W, H), "#E9EEF5")
     d = ImageDraw.Draw(im)
     box = (24, 22, W - 24, H - 22)
@@ -210,6 +210,14 @@ def shot_notice_draft(path: Path) -> None:
         cx += w + 10
     ui.pill(d, cx, y, "승인 결과 approve → 발송 1건", font(21), WHITE, GREEN, pad_x=14, pad_y=7)
     y += 66
+    for ln in (
+        "· 적용 정책: 같은 구간 중복 대기 60분 · 야간 규칙 immediate(야간에도 점검실에 즉시 알림)",
+        "· 판정 사유: 점검함 B-07에서 누전 신호가 감지되어 절차서에 따라 인접한 단위 구간 6, 7을 의심 구간으로 판정함.",
+        "· 안전 제약(고정): 원격 조작 금지 · 추정 금지 · 승인 없는 발송 금지 (프로필로 해제 불가)",
+    ):
+        text(d, (x, y), ln, font(20), GRAY)
+        y += 30
+    y += 12
     body = ("점검함 B-07에서 누전 신호가 감지되었습니다. 절차서에 따라 전원측인 6구간을 우선으로 하여 7구간까지 현장 확인을 요청합니다. "
             "현장 담당자는 안전 절차를 준수하여 조치 후 결과를 회신해 주시기 바랍니다.")
     bf = font(27)
@@ -319,7 +327,7 @@ def shot_profile_compare(path: Path) -> None:
     yr += 58
     maxw = rbox[2] - 26 - xr
     yr = draw_wrapped(d, xr, yr, "바뀐 것은 e07 한 건입니다. 대기 시간이 길어지면 재수신이 에이전트까지 가지 않고 룰 레이어에서 조용히 넘어갑니다.", font(18), GRAY, maxw, 28)
-    draw_wrapped(d, xr, yr, "야간 규칙 night_rule 을 duty_first 로 바꾸면 e09 알림 대상이 점검실에서 야간 당직으로 바뀝니다 (스텁 테스트).", font(18), GRAY, maxw, 28)
+    draw_wrapped(d, xr, yr, "야간 규칙을 duty_first로 바꾼 프로필 B(180분·duty_first) 실모델 실행에서는 e09 알림 대상이 야간 당직으로 바뀝니다.", font(18), GRAY, maxw, 28)
 
     if e07_rect:
         ui.laser_box(im, e07_rect, t=0.4, scale=0.8)
@@ -333,25 +341,25 @@ def shot_eval(path: Path) -> None:
     W_ = "#E6EDF3"; M_ = "#8B949E"; G_ = "#7EE787"
     lines = [
         [("$ ", M_, True), ("make eval", W_, True)],
-        [("# 판단 정확도: ", W_, True), ("11/11 (100%)", G_, True), ("   ← 기본 프로필 · runs/2026-12-18-approve-run.json", M_, False)],
-        [("  notify (알림) 4/4 · unknown (확인 불가) 1/1 · silent (침묵) 6/6", W_, False)],
-        [("  단계 일치 11/11 · 규칙 코드 11/11 · 모델 호출 규칙 11/11", M_, False)],
+        [("# 기대 판정 일치: ", W_, True), ("11/11", G_, True), (" — 사전 정의된 합성 검증 사례 11건 · 기본 프로필", M_, False)],
+        [("  notify 4/4 · unknown 1/1 · silent 6/6 · 룰 침묵 4(모델 0회) · 에이전트 판단 7", W_, False)],
+        [("  단계 11/11 · 규칙 코드 11/11 · 모델 호출 규칙 11/11", M_, False)],
         [("  지목 단위 구간 4/4 · 알림 대상 4/4 · 근거 원문 일치 7/7 · 승인 게이트 O", M_, False)],
         [],
-        [("# 판단 정확도: ", W_, True), ("11/11 (100%)", G_, True), ("   ← 개인화 프로필(중복 대기 180분) · data/expected_alt.json", M_, False)],
-        [("  notify (알림) 3/3 · unknown (확인 불가) 1/1 · silent (침묵) 7/7", W_, False)],
-        [("  단계 일치 11/11 · 규칙 코드 11/11 · 모델 호출 규칙 11/11", M_, False)],
+        [("# 기대 판정 일치: ", W_, True), ("11/11", G_, True), (" — 사전 정의 사례 11건 · 개인화 프로필(중복 대기 180분)", M_, False)],
+        [("  notify 3/3 · unknown 1/1 · silent 7/7", W_, False)],
+        [("  단계 11/11 · 규칙 코드 11/11 · 모델 호출 규칙 11/11", M_, False)],
         [("  지목 단위 구간 3/3 · 알림 대상 3/3 · 근거 원문 일치 6/6", M_, False)],
         [],
         [("$ ", M_, True), ("make test", W_, True)],
-        [("Ran 34 tests in 1.175s", W_, False)],
+        [("Ran 43 tests in 1.625s", W_, False)],
         [("OK", G_, True), ("   ← API 키 없이 · 실모델 기록 검증 포함", M_, False)],
     ]
     d = terminal(im, box, "터미널 — langchain-hackathon-leak", "", lines, size=22, lh=36)
     x0, y0 = box[0] + 34, box[1] + 20 * 2.2 + 18
     for idx in (1, 6):
         d.rounded_rectangle((x0 - 8, y0 + idx * 36 - 2, x0 + 1150, y0 + idx * 36 + 33), radius=8, outline="#FF7B72", width=3)
-    ui.badge(d, W, 34, "evaluate.py 11/11 · 테스트 34/34", size=18, right=44)
+    ui.badge(d, W, 34, "evaluate.py 기대 판정 11건 일치 · 테스트 43/43", size=18, right=44)
     im.save(path)
 
 
